@@ -160,12 +160,11 @@ function ProductDemo() {
     setRunning(false)
     setRemaining(20)
     setNotice("")
+    document.getElementById(`tab-${next}`)?.focus()
   }
   const startBreak = () => {
-    setView("break")
-    setRemaining(20)
+    chooseView("break")
     setRunning(true)
-    setNotice("")
   }
   return (
     <div className="demo-layout">
