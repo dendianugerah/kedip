@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { motion, useReducedMotion } from "motion/react";
-import { Eye, Plus, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
+import { EyeMark } from "@/components/Brand";
 
 import { Button } from "@/components/ui/button";
 import { formatTime } from "@/lib/format";
@@ -77,13 +78,16 @@ export function BreakWindow() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }}
     >
-      <div className="flex flex-col items-center text-center px-6">
-        <Eye aria-hidden="true" className="size-7 text-teal-200 mb-5" />
-        <h1 className="text-3xl sm:text-4xl font-medium tracking-tight">Time to look away</h1>
-        <p className="mt-3 text-base text-white/70 text-balance">
-          Relax your shoulders and look at something about 20 feet (6 meters) away.
+      <div className="break-orbit break-orbit-one" aria-hidden="true" />
+      <div className="break-orbit break-orbit-two" aria-hidden="true" />
+      <div className="break-content flex flex-col items-center text-center px-6">
+        <EyeMark sleepy className="break-eyes" />
+        <span className="break-eyebrow">A MOMENT FOR YOU</span>
+        <h1 className="break-heading">Look up. <em>Let go.</em></h1>
+        <p className="break-description">
+          Find something 20 feet (6 meters) away.<br />Drop your shoulders. Let your eyes wander.
         </p>
-        <p className="mt-8 text-[clamp(4rem,12vw,7.5rem)] font-extralight text-teal-50 tabular-nums tracking-tighter leading-none">
+        <p className="break-countdown tabular-nums">
           {formatTime(timeRemaining)}
         </p>
         <div
@@ -93,19 +97,19 @@ export function BreakWindow() {
             <Button
               variant="ghost"
               onClick={() => invoke("add_break_time", { extraMs: 60_000 }).catch(console.error)}
-              className="px-5 py-2.5 h-auto rounded-full bg-white/10 hover:bg-white/20 text-white/90 text-sm font-medium"
+              className="break-action"
             >
               <Plus /> Add 1 min
             </Button>
             <Button
               variant="ghost"
               onClick={() => invoke("skip_break").catch(console.error)}
-              className="px-5 py-2.5 h-auto rounded-full bg-white/5 hover:bg-white/10 text-white/80 text-sm font-medium border border-white/10"
+              className="break-action"
             >
               <X /> End break
             </Button>
           </div>
-          <p className={`mt-6 text-sm ${escapePending ? "text-white/90" : "text-white/60"}`}>
+          <p className={`break-escape ${escapePending ? "escape-pending" : ""}`}>
             Press <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-xs">Esc</kbd>
             {escapePending ? " again to end the break" : " twice to end the break"}
           </p>

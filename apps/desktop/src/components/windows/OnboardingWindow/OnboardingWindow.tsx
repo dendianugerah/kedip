@@ -1,241 +1,33 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { AnimatePresence } from "motion/react";
-
-import { Button } from "@/components/ui/button";
+import { Bell, Leaf, Sparkles } from "lucide-react";
+import { Brand, EyeFriend } from "@/components/Brand";
 import { Kbd } from "@/components/ui/kbd";
 import { OnboardingStepContainer } from "./OnboardingStepContainer";
-
-const WORK_OPTIONS = [
-  { label: "5m", value: 5 },
-  { label: "10m", value: 10 },
-  { label: "20m", value: 20 },
-  { label: "25m", value: 25 },
-  { label: "50m", value: 50 },
-];
-
-const BREAK_OPTIONS = [
-  { label: "15s", value: 15 },
-  { label: "20s", value: 20 },
-  { label: "30s", value: 30 },
-  { label: "1m", value: 60 },
-  { label: "5m", value: 300 },
-];
-
+const WORK_OPTIONS = [5,10,20,25,50];
+const BREAK_OPTIONS = [15,20,30,60,300];
 export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [workMinutes, setWorkMinutes] = useState(20);
   const [breakSeconds, setBreakSeconds] = useState(20);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
-
   const handleComplete = async () => {
-    setLoading(true);
-    setFailed(false);
+    setLoading(true); setFailed(false);
     try {
-      await invoke("complete_onboarding", {
-        workDurationMs: workMinutes * 60 * 1000,
-        breakDurationMs: breakSeconds * 1000,
-      });
+      await invoke("complete_onboarding", { workDurationMs: workMinutes * 60_000, breakDurationMs: breakSeconds * 1000 });
       onComplete();
-    } catch {
-      setFailed(true);
-      setLoading(false);
-    }
+    } catch { setFailed(true); setLoading(false); }
   };
-
-  const breakLabel =
-    breakSeconds >= 60 ? `${Math.floor(breakSeconds / 60)} min` : `${breakSeconds}s`;
-
-  return (
-    <div className="w-full h-full bg-[#0A0A0A] flex flex-col font-sans select-none overflow-hidden text-white pt-10">
-      <AnimatePresence mode="wait" initial={false}>
-        {step === 1 && (
-          <OnboardingStepContainer key="step1" className="flex-1 flex">
-            <div className="flex-1 flex flex-col justify-between px-10 pb-9 pt-4">
-              <p className="text-[10px] font-semibold text-white uppercase tracking-[0.25em]">
-                Kedip
-              </p>
-
-              <div>
-                <h1 className="text-[52px] font-semibold tracking-tight leading-[1.05] text-white text-wrap-balance">
-                  Look up,
-                  <br />
-                  every 20
-                  <br />
-                  minutes.
-                </h1>
-                <p className="mt-5 text-[13px] text-white/35 leading-relaxed max-w-[200px]">
-                  The 20-20-20 rule. A small habit that protects your eyes over a lifetime.
-                </p>
-              </div>
-
-              <Button
-                variant="white"
-                onClick={() => setStep(2)}
-                className="w-full py-3 text-[13px] font-semibold scale-press shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
-              >
-                Get Started →
-              </Button>
-            </div>
-
-            <div className="w-[210px] flex-shrink-0 border-l border-white/[0.06] flex flex-col divide-y divide-white/[0.06]">
-              {(
-                [
-                  ["20", "minutes", "of focused work"],
-                  ["20", "feet", "look that far away"],
-                  ["20", "seconds", "of eye rest"],
-                ] as [string, string, string][]
-              ).map(([num, unit, desc]) => (
-                <div key={unit} className="flex-1 flex flex-col justify-center px-7">
-                  <p className="text-[44px] font-extralight text-white tabular-nums leading-none">
-                    {num}
-                  </p>
-                  <p className="text-[13px] font-medium text-white/60 mt-2">{unit}</p>
-                  <p className="text-[11px] text-white/20 mt-0.5">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </OnboardingStepContainer>
-        )}
-
-        {step === 2 && (
-          <OnboardingStepContainer
-            key="step2"
-            onBack={() => setStep(1)}
-            info={
-              <>
-                Work <span className="text-white/55">{workMinutes}m</span>{" "}
-                <span className="text-white/15">→</span> rest{" "}
-                <span className="text-white/55">{breakLabel}</span>
-              </>
-            }
-            primaryLabel="Next →"
-            onPrimary={() => setStep(3)}
-          >
-            <div className="flex flex-col gap-6">
-              <div>
-                <h2 className="text-[28px] font-semibold tracking-tight leading-tight text-wrap-balance">
-                  Set your rhythm
-                </h2>
-                <p className="text-[13px] text-white/30 mt-1.5">
-                  You can change this any time from settings.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-5">
-                <div>
-                  <p className="text-[10px] font-semibold text-white/20 uppercase tracking-[0.2em] mb-3">
-                    Work Duration
-                  </p>
-                  <div className="flex gap-2">
-                    {WORK_OPTIONS.map((opt) => (
-                      <Button
-                        key={opt.value}
-                        variant={workMinutes === opt.value ? "white" : "ghost"}
-                        onClick={() => setWorkMinutes(opt.value)}
-                        className={`flex-1 py-3 h-auto rounded-xl text-[13px] font-medium scale-press ${
-                          workMinutes === opt.value
-                            ? "shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
-                            : "bg-white/[0.05] text-white/35 hover:bg-white/10 hover:text-white/70"
-                        }`}
-                      >
-                        {opt.label}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="text-[10px] font-semibold text-white/20 uppercase tracking-[0.2em] mb-3">
-                    Break Duration
-                  </p>
-                  <div className="flex gap-2">
-                    {BREAK_OPTIONS.map((opt) => (
-                      <Button
-                        key={opt.value}
-                        variant={breakSeconds === opt.value ? "white" : "ghost"}
-                        onClick={() => setBreakSeconds(opt.value)}
-                        className={`flex-1 py-3 h-auto rounded-xl text-[13px] font-medium scale-press ${
-                          breakSeconds === opt.value
-                            ? "shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
-                            : "bg-white/[0.05] text-white/35 hover:bg-white/10 hover:text-white/70"
-                        }`}
-                      >
-                        {opt.label}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </OnboardingStepContainer>
-        )}
-
-        {step === 3 && (
-          <OnboardingStepContainer
-            key="step3"
-            onBack={() => setStep(2)}
-            primaryLabel={loading ? "Starting\u2026" : "Got it, show me"}
-            onPrimary={handleComplete}
-            primaryDisabled={loading}
-          >
-            <div className="flex flex-col gap-6">
-              <div>
-                <h2 className="text-[28px] font-semibold tracking-tight leading-tight">
-                  Quick demo first.
-                </h2>
-                <p className="text-[13px] text-white/40 mt-2 leading-relaxed max-w-l">
-                  In about 10 seconds you’ll see a notification banner — that’s Kedip reminding you
-                  to wrap up.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                {(
-                  [
-                    ["1", "Notification appears — choose to break now, snooze, or skip."],
-                    ["2", "Screen dims for your break. Look 20 feet away."],
-                    ["3", "Break ends. Kedip resets and your real timer starts."],
-                  ] as [string, string][]
-                ).map(([num, desc]) => (
-                  <div key={num} className="flex items-start gap-3">
-                    <span className="text-[11px] font-semibold text-white/25 w-4 mt-0.5 flex-shrink-0">
-                      {num}
-                    </span>
-                    <p className="text-[13px] text-white/60 leading-snug">{desc}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="border border-white/[0.06] rounded-xl px-4 py-3 flex flex-col gap-2.5">
-                <p className="text-[10px] font-semibold text-white/25 uppercase tracking-[0.2em]">
-                  When the notification appears
-                </p>
-                <div className="flex flex-col gap-1.5">
-                  {(
-                    [
-                      ["Space", "Start break now (banner focused)"],
-                      ["S", "Snooze 5 minutes (banner focused)"],
-                      ["Esc", "Skip (banner focused)"],
-                    ] as [string, string][]
-                  ).map(([key, label]) => (
-                    <div key={key} className="flex items-center justify-between">
-                      <span className="text-[12px] text-white/50">{label}</span>
-                      <Kbd>{key}</Kbd>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {failed && (
-                <p role="alert" className="text-sm text-red-300">
-                  Couldn’t save your schedule. Try again.
-                </p>
-              )}
-            </div>
-          </OnboardingStepContainer>
-        )}
-      </AnimatePresence>
-    </div>
-  );
+  const breakLabel = breakSeconds >= 60 ? `${breakSeconds / 60} min` : `${breakSeconds} sec`;
+  return <div className="app-shell onboarding-shell">
+    <div className="app-titlebar" data-tauri-drag-region><span data-tauri-drag-region>HELLO, FRESH EYES</span></div>
+    <header className="onboarding-header"><Brand /><div className="onboarding-steps" aria-label={`Setup step ${step} of 3`}>{[1,2,3].map(number => <span key={number} className={number <= step ? "done" : ""} />)}<small>0{step} / 03</small></div></header>
+    <AnimatePresence mode="wait" initial={false}>
+      {step === 1 && <OnboardingStepContainer key="welcome" primaryLabel="Let’s find your rhythm" onPrimary={() => setStep(2)}><div className="welcome-grid"><div><span className="app-eyebrow">A SMALL HABIT FOR SCREEN-FILLED DAYS</span><h1>Big ideas.<br /><em>Fresh eyes.</em></h1><p className="app-description">You do your thing. Kedip remembers to give your eyes a little room to breathe.</p><div className="welcome-rule">{[["20","minutes"],["20","feet away"],["20","seconds"]].map(([number,unit]) => <span key={unit}><strong>{number}</strong><small>{unit}</small></span>)}</div></div><div className="welcome-garden"><span className="welcome-sun" /><EyeFriend /><span className="welcome-caption">your new little<br />look-away buddy.</span><span className="welcome-flower">✳</span></div></div></OnboardingStepContainer>}
+      {step === 2 && <OnboardingStepContainer key="rhythm" onBack={() => setStep(1)} primaryLabel="That’s my rhythm" onPrimary={() => setStep(3)} info={<>{workMinutes} min focus · {breakLabel} rest</>}><span className="app-eyebrow">MAKE A LITTLE ROOM</span><h2>Your day. <em>Your rhythm.</em></h2><p className="app-description">Pick what feels good. You can change it any time.</p><div className="onboarding-options"><fieldset><legend>Time to focus <span>minutes</span></legend><div>{WORK_OPTIONS.map(value => <button key={value} aria-pressed={workMinutes === value} onClick={() => setWorkMinutes(value)}>{value}<small> min</small></button>)}</div></fieldset><fieldset><legend>Room to breathe <span>seconds / minutes</span></legend><div>{BREAK_OPTIONS.map(value => <button key={value} aria-pressed={breakSeconds === value} onClick={() => setBreakSeconds(value)}>{value < 60 ? value : value / 60}<small>{value < 60 ? " sec" : " min"}</small></button>)}</div></fieldset></div><p className="onboarding-tip"><Leaf size={14} /> Not sure? 20 minutes of work, 20 seconds of rest is a lovely start.</p></OnboardingStepContainer>}
+      {step === 3 && <OnboardingStepContainer key="demo" onBack={() => setStep(2)} primaryLabel={loading ? "Getting ready…" : "Show me a little break"} primaryDisabled={loading} onPrimary={() => void handleComplete()}><span className="app-eyebrow">ONE LITTLE WALK-THROUGH</span><h2>Less fuss. <em>More fresh.</em></h2><p className="app-description">Let’s try it. A reminder will appear in about 10 seconds.</p><div className="demo-steps">{[{icon:Bell,title:"A friendly heads-up.",copy:"Break now, snooze, or skip. You’re in charge."},{icon:Leaf,title:"A little change of scenery.",copy:"Look 20 feet away while your screen takes a breather."},{icon:Sparkles,title:"And back to the good stuff.",copy:"The demo ends. Your own rhythm starts."}].map(({ icon: Icon,title,copy }) => <div key={title}><span><Icon size={16} /></span><div><strong>{title}</strong><p>{copy}</p></div></div>)}</div><div className="onboarding-shortcuts"><span>When the reminder is focused</span><span><Kbd>Space</Kbd> break <Kbd>S</Kbd> snooze <Kbd>Esc</Kbd> skip</span></div>{failed && <p role="alert" className="app-error">Couldn’t save your schedule. Try again.</p>}</OnboardingStepContainer>}
+    </AnimatePresence>
+  </div>;
 }
