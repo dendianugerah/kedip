@@ -42,7 +42,7 @@ export function TimerSettings({
               disabled={saveState === "saving"}
               onClick={() => onPreset(fullPreset)}
             >
-              <Icon size={16} />
+              <Icon className="size-4" />
               <strong>{preset.name}</strong>
               <small>
                 {preset.name === "20-20-20"
