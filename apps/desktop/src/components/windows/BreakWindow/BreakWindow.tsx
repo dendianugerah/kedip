@@ -83,13 +83,15 @@ export function BreakWindow() {
       <div className="break-content flex flex-col items-center text-center px-6">
         <EyeMark sleepy className="break-eyes" />
         <span className="break-eyebrow">A MOMENT FOR YOU</span>
-        <h1 className="break-heading">Look up. <em>Let go.</em></h1>
+        <h1 className="break-heading">
+          Look up. <em>Let go.</em>
+        </h1>
         <p className="break-description">
-          Find something 20 feet (6 meters) away.<br />Drop your shoulders. Let your eyes wander.
+          Find something 20 feet (6 meters) away.
+          <br />
+          Drop your shoulders. Let your eyes wander.
         </p>
-        <p className="break-countdown tabular-nums">
-          {formatTime(timeRemaining)}
-        </p>
+        <p className="break-countdown tabular-nums">{formatTime(timeRemaining)}</p>
         <div
           className={`mt-10 flex flex-col items-center motion-safe:transition-opacity motion-safe:duration-300 focus-within:opacity-100 focus-within:pointer-events-auto ${idle ? "opacity-0 pointer-events-none" : "opacity-100"}`}
         >
