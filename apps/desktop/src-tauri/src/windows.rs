@@ -71,6 +71,15 @@ pub fn show_notification(app: &AppHandle, time_remaining: u64) {
         .shadow(false)
         .build()
     {
+        #[cfg(target_os = "linux")]
+        {
+            // WebKitGTK otherwise requests at least 200px, expanding fixed-size windows.
+            let _ = window.with_webview(|webview| {
+                webview
+                    .inner()
+                    .set_size_request(NOTIFICATION_WIDTH as i32, NOTIFICATION_HEIGHT as i32);
+            });
+        }
         if let Some(monitor) = monitor {
             let area = monitor.work_area();
             let scale = monitor.scale_factor();
