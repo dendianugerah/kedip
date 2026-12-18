@@ -180,7 +180,7 @@ function ProductDemo() {
             id={`tab-${tab.id}`}
             role="tab"
             aria-selected={view === tab.id}
-            aria-controls={`panel-${view}`}
+            aria-controls={`panel-${tab.id}`}
             tabIndex={view === tab.id ? 0 : -1}
             className={`demo-tab ${view === tab.id ? "active" : ""}`}
             onClick={() => chooseView(tab.id)}
@@ -214,150 +214,162 @@ function ProductDemo() {
           <Monitor size={14} /> An interactive peek. No install needed.
         </p>
       </div>
-      <div
-        className={`demo-stage stage-${view}`}
-        role="tabpanel"
-        id={`panel-${view}`}
-        aria-labelledby={`tab-${view}`}
-      >
-        <div className="demo-desktop-bar">
-          <span>✳</span>
-          <span>Finder</span>
-          <span>File</span>
-          <span>Edit</span>
-          <Eyes />
-          <span>9:41</span>
-        </div>
-        <div className="desktop-scenery">
-          <span />
-          <span />
-        </div>
-        {view === "focus" && (
-          <div className="demo-app">
-            <div className="demo-app-title">
-              <span className="window-dots">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span>your daily breather</span>
-              <Eyes />
-            </div>
-            <div className="demo-app-content">
-              <span className="eyebrow">
-                {paused ? "TAKE YOUR TIME" : "YOU’RE IN THE FLOW"}
-              </span>
-              <h3>{paused ? "On your time." : "Good things take focus."}</h3>
-              <div className="demo-clock">
-                18<span>:</span>42
+      {demoTabs.map((tab) => (
+        <div
+          key={tab.id}
+          hidden={view !== tab.id}
+          className={`demo-stage stage-${tab.id}`}
+          role="tabpanel"
+          id={`panel-${tab.id}`}
+          aria-labelledby={`tab-${tab.id}`}
+        >
+          {view === tab.id && (
+            <>
+              <div className="demo-desktop-bar">
+                <span>✳</span>
+                <span>Finder</span>
+                <span>File</span>
+                <span>Edit</span>
+                <Eyes />
+                <span>9:41</span>
               </div>
-              <p>
-                {paused
-                  ? "Reminders paused. No rush."
-                  : "until a little room to breathe"}
-              </p>
-              <div className="demo-progress">
+              <div className="desktop-scenery">
+                <span />
                 <span />
               </div>
-              <div className="demo-controls">
-                <button onClick={() => setPaused(!paused)}>
-                  {paused ? <Play size={14} /> : <Pause size={14} />}
-                  {paused ? "Resume" : "Pause"}
-                </button>
-                <button onClick={startBreak}>
-                  Take a break <ArrowUpRight size={14} />
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-        {view === "reminder" && (
-          <div className="demo-reminder">
-            <div className="reminder-top">
-              <Eyes />
-              <span>KEDIP</span>
-              <span>00:30</span>
-            </div>
-            <h3>A little breather?</h3>
-            <p>Finish that thought. Your eye break starts soon.</p>
-            <div className="reminder-buttons">
-              <button onClick={startBreak}>
-                Break now <ArrowRight size={14} />
-              </button>
-              <button
-                onClick={() => {
-                  chooseView("focus")
-                  setNotice(
-                    "Snoozed. Five more minutes to finish that thought."
-                  )
-                }}
-              >
-                Snooze 5 min
-              </button>
-              <button
-                aria-label="Skip demo reminder"
-                onClick={() => {
-                  chooseView("focus")
-                  setNotice("This break is skipped. Back to your flow.")
-                }}
-              >
-                <X size={14} />
-              </button>
-            </div>
-          </div>
-        )}
-        {view === "break" && (
-          <div className="demo-break">
-            <Eyes sleepy />
-            <span className="eyebrow">A MOMENT FOR YOU</span>
-            <h3>
-              {remaining === 0 ? "Hello, fresh eyes." : "Look up. Let go."}
-            </h3>
-            <p>
-              {remaining === 0
-                ? "A little reset goes a long way."
-                : "Find something 20 feet away. Let your eyes wander."}
-            </p>
-            <div className="break-counter">
-              {String(remaining).padStart(2, "0")}
-              <span>seconds of a little less</span>
-            </div>
-            <button
-              className="demo-break-button"
-              onClick={() => {
-                if (running && remaining > 0) setRunning(false)
-                else {
-                  if (remaining === 0) setRemaining(20)
-                  setRunning(true)
-                }
-              }}
-            >
-              {remaining === 0 ? (
-                <RotateCcw size={14} />
-              ) : running ? (
-                <Pause size={14} />
-              ) : (
-                <Play size={14} />
+              {view === "focus" && (
+                <div className="demo-app">
+                  <div className="demo-app-title">
+                    <span className="window-dots">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span>your daily breather</span>
+                    <Eyes />
+                  </div>
+                  <div className="demo-app-content">
+                    <span className="eyebrow">
+                      {paused ? "TAKE YOUR TIME" : "YOU’RE IN THE FLOW"}
+                    </span>
+                    <h3>
+                      {paused ? "On your time." : "Good things take focus."}
+                    </h3>
+                    <div className="demo-clock">
+                      18<span>:</span>42
+                    </div>
+                    <p>
+                      {paused
+                        ? "Reminders paused. No rush."
+                        : "until a little room to breathe"}
+                    </p>
+                    <div className="demo-progress">
+                      <span />
+                    </div>
+                    <div className="demo-controls">
+                      <button onClick={() => setPaused(!paused)}>
+                        {paused ? <Play size={14} /> : <Pause size={14} />}
+                        {paused ? "Resume" : "Pause"}
+                      </button>
+                      <button onClick={startBreak}>
+                        Take a break <ArrowUpRight size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
               )}
-              {remaining === 0
-                ? "One more breather"
-                : running
-                  ? "Pause demo"
-                  : remaining < 20
-                    ? "Resume demo"
-                    : "Try a 20-second break"}
-            </button>
-          </div>
-        )}
-        <span className="demo-stage-label">
-          {view === "break"
-            ? "less looking. more living."
-            : "quietly looking out for you."}
-        </span>
-        <p className="demo-notice" role="status">
-          {notice}
-        </p>
-      </div>
+              {view === "reminder" && (
+                <div className="demo-reminder">
+                  <div className="reminder-top">
+                    <Eyes />
+                    <span>KEDIP</span>
+                    <span>00:30</span>
+                  </div>
+                  <h3>A little breather?</h3>
+                  <p>Finish that thought. Your eye break starts soon.</p>
+                  <div className="reminder-buttons">
+                    <button onClick={startBreak}>
+                      Break now <ArrowRight size={14} />
+                    </button>
+                    <button
+                      onClick={() => {
+                        chooseView("focus")
+                        setNotice(
+                          "Snoozed. Five more minutes to finish that thought."
+                        )
+                      }}
+                    >
+                      Snooze 5 min
+                    </button>
+                    <button
+                      aria-label="Skip demo reminder"
+                      onClick={() => {
+                        chooseView("focus")
+                        setNotice("This break is skipped. Back to your flow.")
+                      }}
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                </div>
+              )}
+              {view === "break" && (
+                <div className="demo-break">
+                  <Eyes sleepy />
+                  <span className="eyebrow">A MOMENT FOR YOU</span>
+                  <h3>
+                    {remaining === 0
+                      ? "Hello, fresh eyes."
+                      : "Look up. Let go."}
+                  </h3>
+                  <p>
+                    {remaining === 0
+                      ? "A little reset goes a long way."
+                      : "Find something 20 feet away. Let your eyes wander."}
+                  </p>
+                  <div className="break-counter">
+                    {String(remaining).padStart(2, "0")}
+                    <span>seconds of a little less</span>
+                  </div>
+                  <button
+                    className="demo-break-button"
+                    onClick={() => {
+                      if (running && remaining > 0) setRunning(false)
+                      else {
+                        if (remaining === 0) setRemaining(20)
+                        setRunning(true)
+                      }
+                    }}
+                  >
+                    {remaining === 0 ? (
+                      <RotateCcw size={14} />
+                    ) : running ? (
+                      <Pause size={14} />
+                    ) : (
+                      <Play size={14} />
+                    )}
+                    {remaining === 0
+                      ? "One more breather"
+                      : running
+                        ? "Pause demo"
+                        : remaining < 20
+                          ? "Resume demo"
+                          : "Try a 20-second break"}
+                  </button>
+                </div>
+              )}
+              <span className="demo-stage-label">
+                {view === "break"
+                  ? "less looking. more living."
+                  : "quietly looking out for you."}
+              </span>
+              <p className="demo-notice" role="status">
+                {notice}
+              </p>
+            </>
+          )}
+        </div>
+      ))}
     </div>
   )
 }

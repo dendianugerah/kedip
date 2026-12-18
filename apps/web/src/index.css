@@ -738,6 +738,9 @@ p {
   padding-left: 16px;
   margin-top: 10px;
 }
+.demo-stage[hidden] {
+  display: none;
+}
 .demo-stage {
   position: relative;
   height: 414px;
