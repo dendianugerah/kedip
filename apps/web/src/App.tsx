@@ -186,7 +186,11 @@ function ProductDemo() {
             onClick={() => chooseView(tab.id)}
             onKeyDown={(event) => {
               const offset =
-                event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0
+                event.key === "ArrowDown" || event.key === "ArrowRight"
+                  ? 1
+                  : event.key === "ArrowUp" || event.key === "ArrowLeft"
+                    ? -1
+                    : 0
               if (!offset && event.key !== "Home" && event.key !== "End") return
               event.preventDefault()
               const next =
@@ -196,7 +200,6 @@ function ProductDemo() {
                     ? 2
                     : (index + offset + 3) % 3
               chooseView(demoTabs[next].id)
-              document.getElementById(`tab-${demoTabs[next].id}`)?.focus()
             }}
           >
             <span className="tab-number">0{index + 1}</span>
