@@ -283,11 +283,12 @@ function ProductDemo() {
                 Break now <ArrowRight size={14} />
               </button>
               <button
-                onClick={() =>
+                onClick={() => {
+                  chooseView("focus")
                   setNotice(
                     "Snoozed. Five more minutes to finish that thought."
                   )
-                }
+                }}
               >
                 Snooze 5 min
               </button>
