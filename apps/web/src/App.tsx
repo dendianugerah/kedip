@@ -324,7 +324,7 @@ function ProductDemo() {
               onClick={() => {
                 if (running && remaining > 0) setRunning(false)
                 else {
-                  setRemaining(20)
+                  if (remaining === 0) setRemaining(20)
                   setRunning(true)
                 }
               }}
@@ -340,7 +340,9 @@ function ProductDemo() {
                 ? "One more breather"
                 : running
                   ? "Pause demo"
-                  : "Try a 20-second break"}
+                  : remaining < 20
+                    ? "Resume demo"
+                    : "Try a 20-second break"}
             </button>
           </div>
         )}
