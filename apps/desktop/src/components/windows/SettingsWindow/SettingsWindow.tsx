@@ -84,7 +84,6 @@ export function SettingsWindow() {
               <br />
               for your eyes.
             </p>
-            <span>20 min focus · 20 sec rest</span>
           </div>
           <button
             className="about-nav"
