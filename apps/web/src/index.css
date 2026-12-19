@@ -1337,6 +1337,7 @@ h2 {
   .rule-title h2 {
     font-size: 29px;
     margin-top: 20px;
+    margin-left: 0;
     max-width: 260px;
   }
   .rule-title > svg {
@@ -1398,7 +1399,7 @@ h2 {
     font-size: 72px;
   }
   .download-main > h2 > span {
-    transform: translate(8px, 3px);
+    display: none;
   }
   .download-options {
     width: 100%;

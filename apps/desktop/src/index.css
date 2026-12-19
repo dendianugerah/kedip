@@ -215,7 +215,7 @@ p {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
-  padding: 26px 28px 20px;
+  padding: 24px 28px 20px;
 }
 .settings-page {
   width: 100%;
@@ -229,7 +229,7 @@ p {
   color: #818776;
 }
 .page-heading {
-  margin-bottom: 21px;
+  margin-bottom: 18px;
 }
 .page-heading h1,
 .about-page h1 {
@@ -325,7 +325,7 @@ p {
   margin-left: auto;
 }
 .timer-readout {
-  padding: 16px 20px 14px;
+  padding: 15px 20px 12px;
 }
 .timer-phase {
   display: flex;
@@ -406,7 +406,7 @@ p {
   align-items: center;
   font-size: 8px;
   color: #8a917e;
-  margin-top: 14px;
+  margin-top: 10px;
   line-height: 1.5;
 }
 .day-note svg {
