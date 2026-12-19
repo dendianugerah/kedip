@@ -1,4 +1,4 @@
-import { Check, ArrowRight, SlidersHorizontal } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Preset } from "@/types/timer";
 import { PRESETS } from "@/constants/presets";
 import { Slider } from "@/components/ui/slider";
@@ -55,18 +55,6 @@ export function TimerSettings({
             </button>
           );
         })}
-      </div>
-      <div className="schedule-summary">
-        <SlidersHorizontal size={14} />
-        <span>{workMinutes} min focus</span>
-        <ArrowRight size={13} />
-        <span>
-          {breakSeconds < 60
-            ? `${breakSeconds} sec`
-            : `${Number((breakSeconds / 60).toFixed(1))} min`}{" "}
-          rest
-        </span>
-        <span className="schedule-repeat">REPEAT ↻</span>
       </div>
       <div className="app-panel duration-panel">
         <div>

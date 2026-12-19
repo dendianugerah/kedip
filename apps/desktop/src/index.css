@@ -182,9 +182,6 @@ p {
   padding: 27px 10px 20px;
   position: relative;
 }
-.sidebar-note > svg {
-  display: none;
-}
 .sidebar-note > p {
   font:
     400 25px/1.05 "Instrument Serif",
@@ -192,18 +189,6 @@ p {
     serif;
   letter-spacing: -0.4px;
   color: #8b9481;
-}
-.sidebar-note > p > span {
-  font-size: 38px;
-  margin-left: 3px;
-  color: var(--app-accent);
-}
-.sidebar-note > span {
-  font: 7px/1.4 var(--font-sans);
-  color: #9aa28f;
-  letter-spacing: 0;
-  display: block;
-  margin-top: 18px;
 }
 .about-nav {
   font-size: 9px;
@@ -460,23 +445,12 @@ p {
   right: 7px;
   top: 10px;
 }
-.schedule-summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 17px 0;
-  font-size: 9px;
-}
-.schedule-repeat {
-  margin-left: auto;
-  font: 6px monospace;
-  color: #838b75;
-}
 .app-panel {
   border: 1px solid var(--app-line);
   border-radius: 3px;
 }
 .duration-panel {
+  margin-top: 18px;
   padding: 18px;
   background: #f8f9f4;
 }
@@ -1019,13 +993,6 @@ p {
   }
   .preset-card > small {
     font-size: 5.5px;
-  }
-  .schedule-summary {
-    gap: 6px;
-    font-size: 8px;
-  }
-  .schedule-repeat {
-    display: none;
   }
   .welcome-grid {
     gap: 20px;
