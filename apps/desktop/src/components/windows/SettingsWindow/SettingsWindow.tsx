@@ -21,8 +21,8 @@ import { ShortcutsPage } from "./ShortcutsPage";
 
 type Page = "overview" | "schedule" | "shortcuts" | "about";
 const NAV: { id: Page; label: string; icon: ElementType }[] = [
-  { id: "overview", label: "Your day", icon: LayoutDashboard },
-  { id: "schedule", label: "Your rhythm", icon: Timer },
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "schedule", label: "Schedule", icon: Timer },
   { id: "shortcuts", label: "Shortcuts", icon: Keyboard },
 ];
 const GITHUB = "https://github.com/dendianugerah/kedip";
@@ -60,7 +60,7 @@ export function SettingsWindow() {
   return (
     <div className="app-shell">
       <div className="app-titlebar" data-tauri-drag-region>
-        <span data-tauri-drag-region>A LITTLE REMINDER TO LOOK UP</span>
+        <span data-tauri-drag-region>KEDIP / A CHANGE OF PERSPECTIVE</span>
       </div>
       <div className="settings-layout">
         <aside className="app-sidebar">
@@ -81,11 +81,11 @@ export function SettingsWindow() {
           <div className="sidebar-note">
             <EyeFriend />
             <p>
-              Big ideas.
+              Look
               <br />
-              <em>Fresh eyes.</em>
+              up<span>↗</span>
             </p>
-            <span>One little break at a time.</span>
+            <span>20 MIN / 20 FT / 20 SEC</span>
           </div>
           <button
             className="about-nav"
@@ -134,15 +134,15 @@ export function SettingsWindow() {
               {page === "shortcuts" && <ShortcutsPage />}
               {page === "about" && (
                 <div className="about-page">
-                  <span className="app-eyebrow">SMALL APP. GOOD INTENTIONS.</span>
+                  <span className="app-eyebrow">MADE FOR THE HUMAN BEHIND THE SCREEN</span>
                   <h1>
-                    A little less screen.
+                    Made for eyes.
                     <br />
-                    <em>A little more you.</em>
+                    Built in the open.
                   </h1>
                   <p className="app-description">
-                    Kedip means “blink” in Indonesian. It’s a gentle reminder to look away, rest
-                    your eyes, and make room for the world beyond your screen.
+                    Kedip means “blink” in Indonesian. A small, open-source reminder that there’s a
+                    whole world beyond your tabs.
                   </p>
                   <div className="about-values">
                     <span>
@@ -168,7 +168,7 @@ export function SettingsWindow() {
                     className="app-text-button"
                     onClick={() => void openUrl(GITHUB).catch(console.error)}
                   >
-                    Open code. Open invitation. <ArrowUpRight size={14} />
+                    Explore the source <ArrowUpRight size={14} />
                   </button>
                   <p className="app-footnote">
                     Your schedule stays on your device. Reminders work offline.

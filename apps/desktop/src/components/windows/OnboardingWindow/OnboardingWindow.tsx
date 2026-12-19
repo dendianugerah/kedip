@@ -31,7 +31,7 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
   return (
     <div className="app-shell onboarding-shell">
       <div className="app-titlebar" data-tauri-drag-region>
-        <span data-tauri-drag-region>HELLO, FRESH EYES</span>
+        <span data-tauri-drag-region>KEDIP / MAKE ROOM TO LOOK UP</span>
       </div>
       <header className="onboarding-header">
         <Brand />
@@ -46,19 +46,19 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
         {step === 1 && (
           <OnboardingStepContainer
             key="welcome"
-            primaryLabel="Let’s find your rhythm"
+            primaryLabel="Make room for a break"
             onPrimary={() => setStep(2)}
           >
             <div className="welcome-grid">
               <div>
-                <span className="app-eyebrow">A SMALL HABIT FOR SCREEN-FILLED DAYS</span>
+                <span className="app-eyebrow">THERE’S A WORLD BEYOND YOUR TABS.</span>
                 <h1>
-                  Big ideas.
+                  Less screen.
                   <br />
-                  <em>Fresh eyes.</em>
+                  More life.
                 </h1>
                 <p className="app-description">
-                  You do your thing. Kedip remembers to give your eyes a little room to breathe.
+                  A small reminder to look up. Because your eyes deserve a change of scenery.
                 </p>
                 <div className="welcome-rule">
                   {[
@@ -77,9 +77,9 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
                 <span className="welcome-sun" />
                 <EyeFriend />
                 <span className="welcome-caption">
-                  your new little
+                  a change of
                   <br />
-                  look-away buddy.
+                  perspective. ↗
                 </span>
                 <span className="welcome-flower">✳</span>
               </div>
@@ -90,7 +90,7 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
           <OnboardingStepContainer
             key="rhythm"
             onBack={() => setStep(1)}
-            primaryLabel="That’s my rhythm"
+            primaryLabel="That works for me"
             onPrimary={() => setStep(3)}
             info={
               <>
@@ -98,11 +98,11 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
               </>
             }
           >
-            <span className="app-eyebrow">MAKE A LITTLE ROOM</span>
-            <h2>
-              Your day. <em>Your rhythm.</em>
-            </h2>
-            <p className="app-description">Pick what feels good. You can change it any time.</p>
+            <span className="app-eyebrow">01 / CHOOSE YOUR SCHEDULE</span>
+            <h2>Set your own pace.</h2>
+            <p className="app-description">
+              Start with 20–20–20, or make it your own. Change it any time.
+            </p>
             <div className="onboarding-options">
               <fieldset>
                 <legend>
@@ -123,7 +123,7 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
               </fieldset>
               <fieldset>
                 <legend>
-                  Room to breathe <span>seconds / minutes</span>
+                  Time to look away <span>seconds / minutes</span>
                 </legend>
                 <div>
                   {BREAK_OPTIONS.map((value) => (
@@ -140,7 +140,7 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
               </fieldset>
             </div>
             <p className="onboarding-tip">
-              <Leaf size={14} /> Not sure? 20 minutes of work, 20 seconds of rest is a lovely start.
+              <Leaf size={14} /> Every 20 minutes, look 20 feet away for 20 seconds.
             </p>
           </OnboardingStepContainer>
         )}
@@ -148,14 +148,12 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
           <OnboardingStepContainer
             key="demo"
             onBack={() => setStep(2)}
-            primaryLabel={loading ? "Getting ready…" : "Show me a little break"}
+            primaryLabel={loading ? "Getting ready…" : "Try my first break"}
             primaryDisabled={loading}
             onPrimary={() => void handleComplete()}
           >
-            <span className="app-eyebrow">ONE LITTLE WALK-THROUGH</span>
-            <h2>
-              Less fuss. <em>More fresh.</em>
-            </h2>
+            <span className="app-eyebrow">02 / SEE IT IN ACTION</span>
+            <h2>A nudge. Not a takeover.</h2>
             <p className="app-description">
               Let’s try it. A reminder will appear in about 10 seconds.
             </p>
@@ -163,17 +161,17 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
               {[
                 {
                   icon: Bell,
-                  title: "A friendly heads-up.",
+                  title: "A heads-up, not an interruption.",
                   copy: "Break now, snooze, or skip. You’re in charge.",
                 },
                 {
                   icon: Leaf,
-                  title: "A little change of scenery.",
+                  title: "A change of focus.",
                   copy: "Look 20 feet away while your screen takes a breather.",
                 },
                 {
                   icon: Sparkles,
-                  title: "And back to the good stuff.",
+                  title: "Right back where you left off.",
                   copy: "The demo ends. Your own rhythm starts.",
                 },
               ].map(({ icon: Icon, title, copy }) => (

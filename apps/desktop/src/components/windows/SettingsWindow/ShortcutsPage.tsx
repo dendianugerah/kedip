@@ -18,9 +18,9 @@ export function ShortcutsPage() {
   return (
     <div>
       <div className="page-heading">
-        <span className="app-eyebrow">LESS CLICKING. MORE LIVING.</span>
-        <h1>The short way round.</h1>
-        <p className="app-description">A few little shortcuts, right at your fingertips.</p>
+        <span className="app-eyebrow">KEEP YOUR HANDS ON THE KEYS</span>
+        <h1>Fewer clicks. Same control.</h1>
+        <p className="app-description">Shortcuts for a reminder that stays out of your way.</p>
       </div>
       {groups.map((group) => (
         <section className="shortcut-group" key={group.label}>

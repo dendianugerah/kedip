@@ -31,7 +31,7 @@ export function OnboardingStepContainer({
             <ArrowLeft size={13} /> Back
           </button>
         ) : (
-          <span className="app-footnote">No account. No fuss.</span>
+          <span className="app-footnote">FREE. OFFLINE. YOURS.</span>
         )}
         <span className="onboarding-info">{info}</span>
         <button className="app-primary" onClick={onPrimary} disabled={primaryDisabled}>

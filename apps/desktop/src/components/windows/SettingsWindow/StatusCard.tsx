@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Pause, Play, RotateCcw, Leaf } from "lucide-react";
-import { EyeFriend } from "@/components/Brand";
+import { EyeMark } from "@/components/Brand";
 import { formatTime } from "@/lib/format";
 import type { TimerState } from "@/types/timer";
 import { Switch } from "@/components/ui/switch";
@@ -37,53 +37,59 @@ export function StatusCard({ timerState, onTogglePause, onBreakNow, onReset }: P
   return (
     <div>
       <div className="page-heading">
-        <span className="app-eyebrow">YOUR DAILY BREATHER</span>
+        <span className="app-eyebrow">A LITTLE SPACE IN YOUR DAY</span>
         <h1>
-          {onBreak ? "A moment for you." : paused ? "On your time." : "Good things take focus."}
+          {onBreak ? "A change of perspective." : paused ? "On your own time." : "Do your thing."}
         </h1>
         <p className="app-description">
           {onBreak
-            ? "Drop your shoulders. Let your eyes wander."
+            ? "Find something further away. We’ll keep the time."
             : paused
-              ? "No rush. We’ll be here when you’re ready."
-              : "Do your thing. We’ll remember the little breaks."}
+              ? "Your reminders are paused. Resume whenever you’re ready."
+              : "We’ll let you know when it’s time to look up."}
         </p>
       </div>
       <section
         className={`timer-card ${onBreak ? "timer-card-break" : ""}`}
         aria-label={onBreak ? "Current break" : "Your next break"}
       >
-        <span className="timer-phase" role="status">
-          <span />
-          {onBreak ? "TAKING A BREATHER" : paused ? "REMINDERS PAUSED" : "YOU’RE IN THE FLOW"}
-        </span>
-        <div className="timer-count">{formatTime(timerState.time_remaining_ms)}</div>
-        <p>
-          {onBreak
-            ? "of a little less"
-            : paused
-              ? "until a break, once you resume"
-              : "until your eyes get a rest"}
-        </p>
-        <EyeFriend className="timer-friend" sleepy={onBreak || paused} />
-        <div
-          className="timer-progress"
-          role="progressbar"
-          aria-label={onBreak ? "Break progress" : "Work session progress"}
-          aria-valuenow={Math.round(progress)}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <span style={{ width: `${progress}%` }} />
+        <div className="timer-scene">
+          <EyeMark />
+          <span>THERE’S MORE OUT THERE.</span>
+          <ArrowUpRight size={20} />
         </div>
-        <div className="timer-schedule">
-          <span>{Math.round(timerState.work_duration_ms / 60_000)} min of focus</span>
-          <span>
-            {timerState.break_duration_ms < 60_000
-              ? `${Math.round(timerState.break_duration_ms / 1000)} sec`
-              : `${Math.round(timerState.break_duration_ms / 60_000)} min`}{" "}
-            of rest
+        <div className="timer-readout">
+          <span className="timer-phase" role="status">
+            <span />
+            {onBreak ? "BREAK IN PROGRESS" : paused ? "REMINDERS PAUSED" : "FOCUS MODE"}
           </span>
+          <div className="timer-count">{formatTime(timerState.time_remaining_ms)}</div>
+          <p>
+            {onBreak
+              ? "remaining in this break"
+              : paused
+                ? "until a break, once you resume"
+                : "until your eyes get a rest"}
+          </p>
+          <div
+            className="timer-progress"
+            role="progressbar"
+            aria-label={onBreak ? "Break progress" : "Work session progress"}
+            aria-valuenow={Math.round(progress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <span style={{ width: `${progress}%` }} />
+          </div>
+          <div className="timer-schedule">
+            <span>{Math.round(timerState.work_duration_ms / 60_000)} min of focus</span>
+            <span>
+              {timerState.break_duration_ms < 60_000
+                ? `${Math.round(timerState.break_duration_ms / 1000)} sec`
+                : `${Math.round(timerState.break_duration_ms / 60_000)} min`}{" "}
+              of rest
+            </span>
+          </div>
         </div>
       </section>
       <div className="timer-actions">
@@ -125,7 +131,7 @@ export function StatusCard({ timerState, onTogglePause, onBreakNow, onReset }: P
         </p>
       )}
       <p className="day-note">
-        <Leaf size={13} /> A tiny pause is still a good pause.
+        <Leaf size={13} /> Your screen can wait. Your eyes shouldn’t have to.
       </p>
     </div>
   );

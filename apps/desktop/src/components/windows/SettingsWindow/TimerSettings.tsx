@@ -27,9 +27,9 @@ export function TimerSettings({
   return (
     <div>
       <div className="page-heading">
-        <span className="app-eyebrow">FIND YOUR OWN PACE</span>
-        <h1>Your day. Your rhythm.</h1>
-        <p className="app-description">A little structure. Plenty of room to make it yours.</p>
+        <span className="app-eyebrow">MAKE IT WORK YOUR WAY</span>
+        <h1>Set your own pace.</h1>
+        <p className="app-description">Choose a starting point. Adjust the details.</p>
       </div>
       <div className="preset-grid">
         {PRESETS.map(({ icon: Icon, ...preset }) => {
@@ -46,10 +46,10 @@ export function TimerSettings({
               <strong>{preset.name}</strong>
               <small>
                 {preset.name === "20-20-20"
-                  ? "The little ritual"
+                  ? "20 min / 20 sec"
                   : preset.name === "Pomodoro"
-                    ? "A steady pace"
-                    : "Get in the zone"}
+                    ? "25 min / 5 min"
+                    : "50 min / 10 min"}
               </small>
               {selectedPreset === preset.name && <Check className="preset-check" size={12} />}
             </button>
@@ -66,7 +66,7 @@ export function TimerSettings({
             : `${Number((breakSeconds / 60).toFixed(1))} min`}{" "}
           rest
         </span>
-        <span className="schedule-repeat">and repeat.</span>
+        <span className="schedule-repeat">REPEAT ↻</span>
       </div>
       <div className="app-panel duration-panel">
         <div>
@@ -92,7 +92,7 @@ export function TimerSettings({
         </div>
         <div>
           <div className="duration-label">
-            <label id="break-duration">Room to breathe</label>
+            <label id="break-duration">Time to look away</label>
             <span>
               {breakSeconds}
               <small> sec</small>
@@ -120,12 +120,12 @@ export function TimerSettings({
       >
         {saveState === "saved" ? (
           <>
-            <Check size={14} /> Rhythm saved
+            <Check size={14} /> Schedule saved
           </>
         ) : saveState === "saving" ? (
           "Saving…"
         ) : (
-          "Save my rhythm"
+          "Save schedule"
         )}
       </button>
       {saveState === "saved" && (

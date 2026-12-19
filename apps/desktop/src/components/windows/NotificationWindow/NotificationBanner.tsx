@@ -19,11 +19,11 @@ export function NotificationBanner({ timeRemaining, busy, onStartNow, onSnooze, 
     >
       <header>
         <EyeMark />
-        <span>A LITTLE NUDGE FROM KEDIP</span>
+        <span>KEDIP / UPCOMING BREAK</span>
         <time className={timeRemaining <= 10_000 ? "urgent" : ""}>{formatTime(timeRemaining)}</time>
       </header>
-      <h1>A little breather?</h1>
-      <p>Finish that thought. Your eye break starts soon.</p>
+      <h1>Time to look up.</h1>
+      <p>Finish your thought. There’s more out there.</p>
       <div className="notification-actions">
         <button disabled={busy} onClick={onStartNow}>
           Break now <ArrowUpRight size={12} />

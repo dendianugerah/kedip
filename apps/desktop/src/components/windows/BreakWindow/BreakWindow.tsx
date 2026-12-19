@@ -78,18 +78,22 @@ export function BreakWindow() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }}
     >
-      <div className="break-orbit break-orbit-one" aria-hidden="true" />
-      <div className="break-orbit break-orbit-two" aria-hidden="true" />
+      <div className="break-scene" aria-hidden="true" />
+      <div className="break-topline">
+        <EyeMark />
+        <span>20 MINUTES IN. 20 SECONDS OUT.</span>
+      </div>
       <div className="break-content flex flex-col items-center text-center px-6">
-        <EyeMark sleepy className="break-eyes" />
-        <span className="break-eyebrow">A MOMENT FOR YOU</span>
+        <span className="break-eyebrow">A CHANGE OF PERSPECTIVE</span>
         <h1 className="break-heading">
-          Look up. <em>Let go.</em>
+          Look up.
+          <br />
+          Breathe out.
         </h1>
         <p className="break-description">
           Find something 20 feet (6 meters) away.
           <br />
-          Drop your shoulders. Let your eyes wander.
+          Let your eyes focus on that, not this.
         </p>
         <p className="break-countdown tabular-nums">{formatTime(timeRemaining)}</p>
         <div

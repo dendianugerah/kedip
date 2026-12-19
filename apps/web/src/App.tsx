@@ -5,18 +5,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCheck,
   ChevronDown,
-  Clock3,
   Copy,
-  Leaf,
-  Monitor,
+  Maximize2,
   Pause,
   Play,
   RotateCcw,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
   X,
 } from "lucide-react"
 import { GithubIcon } from "./components/ui/GithubIcon"
@@ -25,696 +19,643 @@ const GITHUB = "https://github.com/dendianugerah/kedip"
 const RELEASES = `${GITHUB}/releases/latest`
 const BREW = "brew install --cask dendianugerah/tap/kedip"
 
-function Eyes({
-  sleepy = false,
-  className = "",
-}: {
-  sleepy?: boolean
-  className?: string
-}) {
+function Eye({ className = "" }: { className?: string }) {
   return (
-    <span
-      className={`eyes ${sleepy ? "eyes-sleepy" : ""} ${className}`}
+    <svg
+      className={className}
+      viewBox="0 0 72 40"
+      fill="none"
       aria-hidden="true"
     >
-      <span className="eye">
-        <span className="pupil" />
-      </span>
-      <span className="eye">
-        <span className="pupil" />
-      </span>
-    </span>
+      <path
+        d="M3 20S16 3 36 3s33 17 33 17-13 17-33 17S3 20 3 20Z"
+        stroke="currentColor"
+        strokeWidth="4"
+      />
+      <circle cx="36" cy="20" r="10" fill="currentColor" />
+      <circle cx="39" cy="17" r="2" fill="var(--paper)" />
+    </svg>
   )
 }
-function Wordmark() {
+function Logo() {
   return (
-    <span className="wordmark">
-      <Eyes />
-      kedip<span className="wordmark-dot">.</span>
+    <span className="logo">
+      <Eye />
+      kedip
     </span>
-  )
-}
-function EyeGarden() {
-  const garden = useRef<HTMLDivElement>(null)
-  const [blinking, setBlinking] = useState(false)
-  const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(timeout.current), [])
-  return (
-    <div
-      className="eye-garden"
-      ref={garden}
-      onPointerMove={(event) => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-          return
-        const rect = event.currentTarget.getBoundingClientRect()
-        garden.current?.style.setProperty(
-          "--look-x",
-          `${((event.clientX - rect.left) / rect.width - 0.5) * 16}px`
-        )
-        garden.current?.style.setProperty(
-          "--look-y",
-          `${((event.clientY - rect.top) / rect.height - 0.5) * 12}px`
-        )
-      }}
-      onPointerLeave={() => {
-        garden.current?.style.setProperty("--look-x", "0px")
-        garden.current?.style.setProperty("--look-y", "0px")
-      }}
-    >
-      <span className="garden-orbit" />
-      <span className="garden-orbit orbit-two" />
-      <span className="garden-sun" />
-      <span className="garden-spark spark-one">✳</span>
-      <span className="garden-spark spark-two">✳</span>
-      <span className="garden-cloud cloud-one" />
-      <span className="garden-cloud cloud-two" />
-      <span className="garden-caption">
-        a little less screen,
-        <br />a little more green.
-      </span>
-      <div className="garden-hill hill-back" />
-      <div className="garden-hill hill-front" />
-      <button
-        className={`eye-friend ${blinking ? "is-blinking" : ""}`}
-        aria-label="Give Kedip a blink"
-        onClick={() => {
-          setBlinking(true)
-          clearTimeout(timeout.current)
-          timeout.current = setTimeout(() => setBlinking(false), 700)
-        }}
-      >
-        <Eyes sleepy={blinking} />
-        <span className="friend-cheek cheek-left" />
-        <span className="friend-cheek cheek-right" />
-        <svg viewBox="0 0 60 30" className="friend-smile" aria-hidden="true">
-          <path d="M12 8 Q30 29 48 8" />
-        </svg>
-      </button>
-      <span className="blink-note" aria-live="polite">
-        {blinking ? "ahh. that’s better." : "psst… click to blink"}
-        <span>↖</span>
-      </span>
-      <div className="garden-notification">
-        <span className="mini-friend">
-          <Eyes />
-        </span>
-        <div>
-          <strong>Your eyes deserve a breather.</strong>
-          <span>Kedip will take it from here.</span>
-        </div>
-        <span className="notification-dot" />
-      </div>
-      <span className="garden-flower flower-one">✳</span>
-      <span className="garden-flower flower-two">✳</span>
-    </div>
   )
 }
 
-type DemoView = "focus" | "reminder" | "break"
-const demoTabs: { id: DemoView; label: string; note: string }[] = [
-  { id: "focus", label: "In the flow", note: "Out of your way. On your side." },
-  {
-    id: "reminder",
-    label: "A gentle nudge",
-    note: "A heads-up, not a jump scare.",
-  },
-  { id: "break", label: "And… exhale", note: "Twenty seconds. All yours." },
-]
-function ProductDemo() {
-  const [view, setView] = useState<DemoView>("focus")
-  const [remaining, setRemaining] = useState(20)
-  const [running, setRunning] = useState(false)
+function BreakExperience({
+  open,
+  onClose,
+}: {
+  open: boolean
+  onClose: () => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [seconds, setSeconds] = useState(20)
   const [paused, setPaused] = useState(false)
-  const [notice, setNotice] = useState("")
-  const finished = remaining === 0
   useEffect(() => {
-    if (!running || finished) return
+    if (open && !dialog.current?.open) dialog.current?.showModal()
+    if (!open) dialog.current?.close()
+  }, [open])
+  useEffect(() => {
+    if (!open || paused || seconds === 0) return
     const id = window.setInterval(
-      () => setRemaining((value) => Math.max(0, value - 1)),
+      () => setSeconds((value) => Math.max(0, value - 1)),
       1000
     )
     return () => clearInterval(id)
-  }, [running, finished])
-  const chooseView = (next: DemoView) => {
-    setView(next)
-    setRunning(false)
-    setRemaining(20)
-    setNotice("")
-    document.getElementById(`tab-${next}`)?.focus()
-  }
-  const startBreak = () => {
-    chooseView("break")
-    setRunning(true)
-  }
+  }, [open, paused, seconds])
   return (
-    <div className="demo-layout">
-      <div
-        className="demo-selector"
-        role="tablist"
-        aria-label="Explore Kedip"
-        aria-orientation="vertical"
-      >
-        {demoTabs.map((tab, index) => (
+    <dialog
+      ref={dialog}
+      className="break-experience"
+      aria-labelledby="break-title"
+      onCancel={onClose}
+      onClose={onClose}
+    >
+      <div className="break-landscape" />
+      <header>
+        <Logo />
+        <span>YOUR 20-SECOND CHANGE OF PERSPECTIVE</span>
+        <button autoFocus onClick={onClose} aria-label="Close break preview">
+          <X size={22} />
+        </button>
+      </header>
+      <div className="experience-center">
+        <span className="mono">
+          {seconds === 0
+            ? "BREAK COMPLETE"
+            : paused
+              ? "TAKE YOUR TIME"
+              : "NOW, LOOK BEYOND YOUR SCREEN"}
+        </span>
+        <h2 id="break-title">
+          {seconds === 0 ? (
+            <>
+              Welcome
+              <br />
+              back.
+            </>
+          ) : (
+            <>
+              The world
+              <br />
+              can wait.
+            </>
+          )}
+        </h2>
+        <p>
+          {seconds === 0
+            ? "A small break. A fresh start."
+            : "Find something 20 feet (6 meters) away.\nLet your eyes focus on that, not this."}
+        </p>
+        <div
+          className="experience-count"
+          aria-label={`${seconds} seconds remaining`}
+        >
+          00:{String(seconds).padStart(2, "0")}
+        </div>
+        <div className="experience-actions">
+          {seconds > 0 ? (
+            <button onClick={() => setPaused(!paused)}>
+              {paused ? <Play size={14} /> : <Pause size={14} />}{" "}
+              {paused ? "Resume" : "Pause"}
+            </button>
+          ) : (
+            <button onClick={onClose}>
+              Back to Kedip <ArrowRight size={14} />
+            </button>
+          )}
           <button
-            key={tab.id}
-            id={`tab-${tab.id}`}
-            role="tab"
-            aria-selected={view === tab.id}
-            aria-controls={`panel-${tab.id}`}
-            tabIndex={view === tab.id ? 0 : -1}
-            className={`demo-tab ${view === tab.id ? "active" : ""}`}
-            onClick={() => chooseView(tab.id)}
-            onKeyDown={(event) => {
-              const offset =
-                event.key === "ArrowDown" || event.key === "ArrowRight"
-                  ? 1
-                  : event.key === "ArrowUp" || event.key === "ArrowLeft"
-                    ? -1
-                    : 0
-              if (!offset && event.key !== "Home" && event.key !== "End") return
-              event.preventDefault()
-              const next =
-                event.key === "Home"
-                  ? 0
-                  : event.key === "End"
-                    ? 2
-                    : (index + offset + 3) % 3
-              chooseView(demoTabs[next].id)
+            onClick={() => {
+              setSeconds(20)
+              setPaused(false)
             }}
           >
-            <span className="tab-number">0{index + 1}</span>
-            <span>
-              <strong>{tab.label}</strong>
-              <small>{tab.note}</small>
-            </span>
-            <ArrowUpRight size={19} />
+            <RotateCcw size={14} /> Start over
           </button>
-        ))}
-        <p className="demo-disclaimer">
-          <Monitor size={14} /> An interactive peek. No install needed.
+        </div>
+      </div>
+      <footer>
+        <span>THIS IS A PREVIEW. THE APP REMINDS YOU AUTOMATICALLY.</span>
+        <span>20 MIN / 20 FT / 20 SEC</span>
+      </footer>
+    </dialog>
+  )
+}
+
+type View = "focus" | "reminder" | "rest"
+const VIEWS: { id: View; number: string; label: string }[] = [
+  { id: "focus", number: "01", label: "Do your thing" },
+  { id: "reminder", number: "02", label: "Get a nudge" },
+  { id: "rest", number: "03", label: "Look away" },
+]
+
+function DesktopPreview({ startBreak }: { startBreak: () => void }) {
+  const [view, setView] = useState<View>("focus")
+  const [paused, setPaused] = useState(false)
+  const [notice, setNotice] = useState("")
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const choose = (next: View, focus = false) => {
+    setView(next)
+    setNotice("")
+    if (focus) tabs.current[VIEWS.findIndex((v) => v.id === next)]?.focus()
+  }
+  const dismissReminder = (message: string) => {
+    choose("focus", true)
+    setNotice(message)
+  }
+  return (
+    <section
+      className="product-section"
+      id="experience"
+      aria-labelledby="product-heading"
+    >
+      <div className="section-top">
+        <span className="mono">01 / MEET YOUR NEW DESKTOP HABIT</span>
+        <span className="mono">LESS INTERRUPTING. MORE LIVING.</span>
+      </div>
+      <div className="product-heading">
+        <h2 id="product-heading">
+          Small app.
+          <br />
+          <span>Big perspective.</span>
+        </h2>
+        <p>
+          It stays out of your way.
+          <br />
+          Until it’s time to look away.
         </p>
       </div>
-      <div className="demo-panels">
-        {demoTabs.map((tab) => (
+      <div className="product-layout">
+        <div className="product-controls">
           <div
-            key={tab.id}
-            hidden={view !== tab.id}
-            className={`demo-stage stage-${tab.id}`}
-            role="tabpanel"
-            id={`panel-${tab.id}`}
-            aria-labelledby={`tab-${tab.id}`}
+            className="product-tabs"
+            role="tablist"
+            aria-label="Explore the Kedip app"
           >
-            {view === tab.id && (
-              <>
-                <div className="demo-desktop-bar">
-                  <span>✳</span>
-                  <span>Finder</span>
-                  <span>File</span>
-                  <span>Edit</span>
-                  <Eyes />
-                  <span>9:41</span>
-                </div>
-                <div className="desktop-scenery">
-                  <span />
-                  <span />
-                </div>
-                {view === "focus" && (
-                  <div className="demo-app">
-                    <div className="demo-app-title">
-                      <span className="window-dots">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                      <span>your daily breather</span>
-                      <Eyes />
-                    </div>
-                    <div className="demo-app-content">
-                      <span className="eyebrow">
-                        {paused ? "TAKE YOUR TIME" : "YOU’RE IN THE FLOW"}
-                      </span>
-                      <h3>
-                        {paused ? "On your time." : "Good things take focus."}
-                      </h3>
-                      <div className="demo-clock">
-                        18<span>:</span>42
-                      </div>
-                      <p>
-                        {paused
-                          ? "Reminders paused. No rush."
-                          : "until a little room to breathe"}
-                      </p>
-                      <div className="demo-progress">
-                        <span />
-                      </div>
-                      <div className="demo-controls">
-                        <button onClick={() => setPaused(!paused)}>
-                          {paused ? <Play size={14} /> : <Pause size={14} />}
-                          {paused ? "Resume" : "Pause"}
-                        </button>
-                        <button onClick={startBreak}>
-                          Take a break <ArrowUpRight size={14} />
-                        </button>
-                      </div>
-                    </div>
+            {VIEWS.map((tab, index) => (
+              <button
+                key={tab.id}
+                ref={(element) => {
+                  tabs.current[index] = element
+                }}
+                role="tab"
+                id={`tab-${tab.id}`}
+                aria-controls={`panel-${tab.id}`}
+                aria-selected={view === tab.id}
+                tabIndex={view === tab.id ? 0 : -1}
+                onClick={() => choose(tab.id)}
+                onKeyDown={(event) => {
+                  let next = index
+                  if (["ArrowRight", "ArrowDown"].includes(event.key))
+                    next = (index + 1) % 3
+                  else if (["ArrowLeft", "ArrowUp"].includes(event.key))
+                    next = (index + 2) % 3
+                  else if (event.key === "Home") next = 0
+                  else if (event.key === "End") next = 2
+                  else return
+                  event.preventDefault()
+                  choose(VIEWS[next].id, true)
+                }}
+              >
+                <span>{tab.number}</span>
+                <strong>{tab.label}</strong>
+                <ArrowUpRight size={18} />
+              </button>
+            ))}
+          </div>
+          <p className="product-explainer">
+            {view === "focus"
+              ? "One quiet timer in your menu bar. Your work gets the screen time. Kedip keeps the time."
+              : view === "reminder"
+                ? "A heads-up before every break. Finish your thought, snooze for five, or skip. You’re in control."
+                : "Twenty seconds to focus on something further away. Then pick up right where you left off."}
+          </p>
+          <span className="demo-label">
+            <span /> LIVE, CLICKABLE PREVIEW
+          </span>
+          <p className="demo-notice" role="status">
+            {notice}
+          </p>
+        </div>
+        <div className="desktop-stage">
+          <div className="desktop-menubar">
+            <span>● &nbsp; Finder &nbsp; File &nbsp; Edit</span>
+            <span>
+              <Eye /> 09:41
+            </span>
+          </div>
+          {VIEWS.map((tab) => (
+            <div
+              key={tab.id}
+              id={`panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${tab.id}`}
+              hidden={view !== tab.id}
+              className={`preview-panel preview-${tab.id}`}
+            >
+              {tab.id === "focus" && (
+                <div className="mini-app">
+                  <div className="mini-titlebar">
+                    <span>
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span>kedip / overview</span>
+                    <Eye />
                   </div>
-                )}
-                {view === "reminder" && (
-                  <div className="demo-reminder">
-                    <div className="reminder-top">
-                      <Eyes />
-                      <span>KEDIP</span>
-                      <span>00:30</span>
-                    </div>
-                    <h3>A little breather?</h3>
-                    <p>Finish that thought. Your eye break starts soon.</p>
-                    <div className="reminder-buttons">
-                      <button onClick={startBreak}>
-                        Break now <ArrowRight size={14} />
-                      </button>
-                      <button
-                        onClick={() => {
-                          chooseView("focus")
-                          setNotice(
-                            "Snoozed. Five more minutes to finish that thought."
-                          )
-                        }}
-                      >
-                        Snooze 5 min
-                      </button>
-                      <button
-                        aria-label="Skip demo reminder"
-                        onClick={() => {
-                          chooseView("focus")
-                          setNotice("This break is skipped. Back to your flow.")
-                        }}
-                      >
-                        <X size={14} />
-                      </button>
-                    </div>
-                  </div>
-                )}
-                {view === "break" && (
-                  <div className="demo-break">
-                    <Eyes sleepy />
-                    <span className="eyebrow">A MOMENT FOR YOU</span>
-                    <h3>
-                      {remaining === 0
-                        ? "Hello, fresh eyes."
-                        : "Look up. Let go."}
-                    </h3>
-                    <p>
-                      {remaining === 0
-                        ? "A little reset goes a long way."
-                        : "Find something 20 feet away. Let your eyes wander."}
+                  <div className="mini-body">
+                    <span className="mono">
+                      {paused ? "REMINDERS PAUSED" : "FOCUS MODE"}
+                    </span>
+                    <p className="mini-time">
+                      18:42<span>until your next break</span>
                     </p>
-                    <div className="break-counter">
-                      {String(remaining).padStart(2, "0")}
-                      <span>seconds of a little less</span>
+                    <div className="mini-track">
+                      <span />
                     </div>
+                    <div className="mini-schedule">
+                      <span>20 min focus</span>
+                      <span>20 sec rest</span>
+                    </div>
+                    <button className="mini-primary" onClick={startBreak}>
+                      Take a break now <ArrowUpRight size={15} />
+                    </button>
                     <button
-                      className="demo-break-button"
-                      onClick={() => {
-                        if (running && remaining > 0) setRunning(false)
-                        else {
-                          if (remaining === 0) setRemaining(20)
-                          setRunning(true)
-                        }
-                      }}
+                      className="mini-pause"
+                      onClick={() => setPaused(!paused)}
                     >
-                      {remaining === 0 ? (
-                        <RotateCcw size={14} />
-                      ) : running ? (
-                        <Pause size={14} />
-                      ) : (
-                        <Play size={14} />
-                      )}
-                      {remaining === 0
-                        ? "One more breather"
-                        : running
-                          ? "Pause demo"
-                          : remaining < 20
-                            ? "Resume demo"
-                            : "Try a 20-second break"}
+                      {paused ? <Play size={12} /> : <Pause size={12} />}{" "}
+                      {paused ? "Resume reminders" : "Pause reminders"}
                     </button>
                   </div>
-                )}
-                <span className="demo-stage-label">
-                  {view === "break"
-                    ? "less looking. more living."
-                    : "quietly looking out for you."}
-                </span>
-              </>
-            )}
-          </div>
-        ))}
-        <p className="demo-notice" role="status">
-          {notice}
-        </p>
+                </div>
+              )}
+              {tab.id === "reminder" && (
+                <div className="mini-notification">
+                  <div>
+                    <Eye />
+                    <span>TIME TO CHANGE YOUR FOCUS</span>
+                    <strong>00:30</strong>
+                  </div>
+                  <h3>There’s more out there.</h3>
+                  <p>Your eye break starts in 30 seconds.</p>
+                  <footer>
+                    <button onClick={startBreak}>
+                      Break now <ArrowUpRight size={12} />
+                    </button>
+                    <button
+                      onClick={() =>
+                        dismissReminder(
+                          "Snoozed. Five more minutes to finish that thought."
+                        )
+                      }
+                    >
+                      Snooze 5 min
+                    </button>
+                    <button
+                      onClick={() =>
+                        dismissReminder("Break skipped. Back to your flow.")
+                      }
+                    >
+                      Skip
+                    </button>
+                  </footer>
+                </div>
+              )}
+              {tab.id === "rest" && (
+                <div className="mini-rest">
+                  <Eye />
+                  <span className="mono">A CHANGE OF PERSPECTIVE</span>
+                  <h3>
+                    Look up.
+                    <br />
+                    Breathe out.
+                  </h3>
+                  <span className="rest-digits">00:20</span>
+                  <button onClick={startBreak}>
+                    Try a real 20-second break <Maximize2 size={13} />
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+          <span className="scene-caption">A LITTLE WINDOW TO THE OUTSIDE.</span>
+        </div>
       </div>
-    </div>
+    </section>
+  )
+}
+
+function Hero({ startBreak }: { startBreak: () => void }) {
+  const [blink, setBlink] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const eyes = useRef<HTMLButtonElement>(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-intro">
+        <span className="mono">
+          <span className="live-dot" /> AN EYE BREAK. NOT ANOTHER PRODUCTIVITY
+          APP.
+        </span>
+        <span className="hero-index mono">EST. 20—20—20</span>
+      </div>
+      <div className="hero-headline">
+        <h1 id="hero-title">
+          Look up<span className="orange">.</span>
+        </h1>
+        <div className="hero-side">
+          <p>
+            There’s a whole world
+            <br />
+            beyond your tabs.
+          </p>
+          <span className="mono">KEDIP REMINDS YOU TO SEE IT.</span>
+        </div>
+      </div>
+      <div className="hero-stage">
+        <div className="hero-stage-grid" aria-hidden="true" />
+        <span className="stage-corner mono">
+          FOR THE HUMAN
+          <br />
+          BEHIND THE SCREEN.
+        </span>
+        <span className="stage-top-right mono">
+          20 MINUTES IN.
+          <br />
+          20 SECONDS OUT.
+        </span>
+        <button
+          ref={eyes}
+          className={`optical-object ${blink ? "blink" : ""}`}
+          aria-label="Blink the eyes"
+          onPointerMove={(event) => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              return
+            const bounds = event.currentTarget.getBoundingClientRect()
+            eyes.current?.style.setProperty(
+              "--x",
+              `${Math.max(-25, Math.min(25, (event.clientX - bounds.left - bounds.width / 2) / 8))}px`
+            )
+            eyes.current?.style.setProperty(
+              "--y",
+              `${Math.max(-15, Math.min(15, (event.clientY - bounds.top - bounds.height / 2) / 8))}px`
+            )
+          }}
+          onPointerLeave={() => {
+            eyes.current?.style.setProperty("--x", "0px")
+            eyes.current?.style.setProperty("--y", "0px")
+          }}
+          onClick={() => {
+            setBlink(true)
+            clearTimeout(timer.current)
+            timer.current = setTimeout(() => setBlink(false), 350)
+          }}
+        >
+          <span className="sculpture-eye">
+            <span className="iris">
+              <span />
+            </span>
+          </span>
+          <span className="sculpture-eye">
+            <span className="iris">
+              <span />
+            </span>
+          </span>
+        </button>
+        <div className="blink-caption mono" aria-live="polite">
+          {blink
+            ? "BETTER ALREADY."
+            : "THEY’VE BEEN LOOKING AT YOU. CLICK TO BLINK."}
+          <span>↗</span>
+        </div>
+        <div className="hero-stage-footer">
+          <span className="stage-note">
+            Your screen can wait.
+            <br />
+            <strong>Your eyes shouldn’t have to.</strong>
+          </span>
+          <button className="try-button" onClick={startBreak}>
+            <span className="play-circle">
+              <Play size={17} fill="currentColor" />
+            </span>
+            <span>
+              Take 20 seconds.<small>Try a break, right here.</small>
+            </span>
+            <ArrowUpRight size={20} />
+          </button>
+        </div>
+      </div>
+      <div className="hero-bottom">
+        <p>
+          A free, open-source reminder to look away
+          <br />
+          every 20 minutes. That’s the whole idea.
+        </p>
+        <a className="primary-button" href="#download">
+          Get Kedip. It’s free. <ArrowDownToLine size={17} />
+        </a>
+        <a className="explore-link" href="#experience">
+          See how it works <ArrowDown size={15} />
+        </a>
+        <span className="platform-note mono">MACOS / WINDOWS / LINUX</span>
+      </div>
+    </section>
   )
 }
 
 function Download() {
-  const [platform, setPlatform] = useState("macOS")
+  const [platform, setPlatform] = useState(() =>
+    /Mac/i.test(navigator.platform)
+      ? "macOS"
+      : /Win/i.test(navigator.platform)
+        ? "Windows"
+        : "Linux"
+  )
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState(false)
-  const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(reset.current), [])
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(BREW)
-      setCopied(true)
-      setCopyError(false)
-      clearTimeout(reset.current)
-      reset.current = setTimeout(() => setCopied(false), 2400)
-    } catch {
-      setCopyError(true)
-    }
-  }
+  const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timeout.current), [])
   return (
-    <section
-      className="download-section section-shell"
-      id="download"
-      aria-labelledby="download-title"
-    >
-      <div className="download-card">
-        <div className="download-copy">
-          <span className="eyebrow">
-            <span className="status-dot" /> A SMALL DOWNLOAD. A GOOD HABIT.
-          </span>
-          <h2 id="download-title">
-            Make room for
-            <br />
-            <span className="serif">a little less.</span>
-          </h2>
+    <section className="download-section" id="download">
+      <div className="section-top">
+        <span className="mono">03 / PUT A LITTLE SPACE IN YOUR DAY</span>
+        <Eye />
+      </div>
+      <div className="download-main">
+        <h2>
+          See you
+          <br />
+          out there<span>↗</span>
+        </h2>
+        <div className="download-options">
           <p>
-            Your screen time isn’t going anywhere.
+            Good for your eyes.
             <br />
-            But your eyes can. Every twenty minutes.
+            Easy on everything else.
           </p>
           <div className="platform-picker" aria-label="Choose your platform">
-            {["macOS", "Windows", "Linux"].map((name) => (
+            {["macOS", "Windows", "Linux"].map((value) => (
               <button
-                key={name}
-                aria-pressed={platform === name}
-                onClick={() => setPlatform(name)}
+                key={value}
+                aria-pressed={platform === value}
+                onClick={() => setPlatform(value)}
               >
-                {name}
+                {value}
               </button>
             ))}
           </div>
-          <a href={RELEASES} className="button button-dark">
-            Get Kedip for {platform}
-            <ArrowDownToLine size={17} />
+          <a className="primary-button" href={RELEASES}>
+            Download for {platform} <ArrowDownToLine size={17} />
           </a>
-          <span className="download-file">
-            {platform === "macOS"
-              ? ".dmg · Apple Silicon & Intel"
-              : platform === "Windows"
-                ? ".exe / .msi · Windows"
-                : ".AppImage / .deb · Linux"}{" "}
-            · Free, always.
-          </span>
-        </div>
-        <div className="download-art">
-          <span className="download-orbit" />
-          <span className="download-orbit second" />
-          <span className="app-icon">
-            <Eyes />
-            <span className="icon-smile">⌣</span>
-          </span>
-          <span className="download-art-note">
-            see you on the other
-            <br />
-            side of the screen. ↗
-          </span>
-          <span className="download-star">✳</span>
-        </div>
-        <div className="brew-line">
-          <Terminal size={15} />
-          <code>{BREW}</code>
-          <button
-            onClick={copy}
-            aria-label={
-              copied
-                ? "Install command copied"
-                : "Copy Homebrew install command"
-            }
-          >
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-          </button>
-          <span role="status">
-            {copied
-              ? "Copied!"
-              : copyError
-                ? "Select the command to copy."
-                : "or, the terminal way"}
-          </span>
+          <span className="mono">FREE & OPEN SOURCE. NO ACCOUNT NEEDED.</span>
+          <a className="install-help" href={`${GITHUB}#install`}>
+            Install help & system notes <ArrowUpRight size={12} />
+          </a>
         </div>
       </div>
-      <p className="release-note">
-        Early days, thoughtful updates. Best tested on macOS; Windows and Linux
-        may have rough edges.{" "}
-        <a href={`${GITHUB}#install`}>
-          Install help <ArrowUpRight size={12} />
-        </a>
-      </p>
+      <div className="brew-command">
+        <span className="mono">THE TERMINAL ROUTE</span>
+        <code>{BREW}</code>
+        <button
+          aria-label="Copy Homebrew command"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(BREW)
+              setCopied(true)
+              setCopyError(false)
+              clearTimeout(timeout.current)
+              timeout.current = setTimeout(() => setCopied(false), 2500)
+            } catch {
+              setCopyError(true)
+            }
+          }}
+        >
+          {copied ? <Check size={16} /> : <Copy size={16} />}
+          <span>{copied ? "Copied" : "Copy"}</span>
+        </button>
+        <span role="status" className="sr-only">
+          {copied
+            ? "Homebrew command copied."
+            : copyError
+              ? "Copy failed. Select the command and copy it manually."
+              : ""}
+        </span>
+      </div>
     </section>
   )
 }
-const questions = [
+const QUESTIONS = [
   [
-    "What’s the 20-20-20 thing?",
-    "Every 20 minutes, look at something about 20 feet (6 meters) away for 20 seconds. It’s a simple way to give your eyes a regular break from close-up screen work. Kedip takes care of the remembering.",
+    "What’s the 20–20–20 rule?",
+    "Every 20 minutes, look at something 20 feet (6 meters) away for 20 seconds. A regular change from close-up work. Kedip handles the remembering.",
   ],
   [
-    "Will it interrupt my flow?",
-    "Kedip gives you a 30-second heads-up before a break. You can start early, snooze for five minutes, or skip it. Pause reminders whenever you need to. You’re in charge, not the timer.",
-  ],
-  [
-    "Is it really free?",
-    "Yes. Free to download, free to use, and open source under the MIT license. No subscriptions, premium tiers, or accounts. Just a small, useful thing for your desktop.",
+    "Can I make it work my way?",
+    "Yes. Choose 20–20–20, Pomodoro, Deep Work, or your own schedule. Snooze, skip, or pause reminders whenever you need.",
   ],
   [
     "Does anything leave my computer?",
-    "Your schedule stays on your device. There are no accounts, analytics, or telemetry, and reminders work offline. The app checks GitHub for updates when it starts.",
+    "Your schedule stays on your device. There are no accounts, analytics, or telemetry, and reminders work offline. Kedip checks GitHub for app updates on startup.",
   ],
   [
-    "Can I find my own rhythm?",
-    "Absolutely. Choose the 20-20-20 preset, Pomodoro, or Deep Work, or customize work periods from 1 to 60 minutes and breaks from 5 seconds to 10 minutes in Settings.",
+    "Is it really free?",
+    "Completely. Free to use, open source under the MIT license, and no subscription. The code is yours to explore on GitHub.",
   ],
 ]
 export default function App() {
+  const [breakOpen, setBreakOpen] = useState(false)
   return (
     <div className="site">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header section-shell">
+      <header className="site-header">
         <a href="#" aria-label="Kedip home">
-          <Wordmark />
+          <Logo />
         </a>
         <nav aria-label="Main navigation">
-          <a href="#how-it-works">The little ritual</a>
-          <a href="#peek">Take a peek</a>
-          <a href="#faq">Good questions</a>
+          <a href="#experience">The experience</a>
+          <a href="#the-rule">The 20–20–20</a>
+          <a href={GITHUB} className="github-link">
+            Open source <ArrowUpRight size={12} />
+          </a>
         </nav>
-        <a className="header-download" href="#download">
-          Get Kedip <ArrowDownToLine size={15} />
+        <a href="#download" className="header-download">
+          Get the app <ArrowDownToLine size={14} />
         </a>
       </header>
       <main id="main">
-        <section className="hero section-shell" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <span className="eyebrow">
-              <span className="status-dot" /> YOUR FRIENDLY NEIGHBORHOOD EYE
-              REMINDER
-            </span>
-            <h1 id="hero-title">
-              Big ideas.
+        <Hero startBreak={() => setBreakOpen(true)} />
+        <DesktopPreview startBreak={() => setBreakOpen(true)} />
+        <section className="rule-section" id="the-rule">
+          <div className="rule-title">
+            <span className="mono">02 / A SIMPLE CHANGE OF FOCUS</span>
+            <h2>
+              Not a life overhaul.
               <br />
-              <span className="serif">Fresh eyes.</span>
-              <svg
-                className="hero-underline"
-                viewBox="0 0 360 20"
-                aria-hidden="true"
-              >
-                <path d="M3 12 Q140 -3 355 9 M70 18 Q220 7 320 14" />
-              </svg>
-            </h1>
-            <p>
-              For eyes with too many tabs open.
-              <br />
-              Kedip gives you a gentle nudge to look away,
-              <br className="desktop-only" /> breathe a little, and come back
-              brighter.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#download">
-                Give your eyes a break <ArrowDownToLine size={17} />
-              </a>
-              <a className="text-link" href="#peek">
-                Meet Kedip <ArrowDown size={15} />
-              </a>
-            </div>
-            <div className="hero-footnote">
-              <span>
-                <CheckCheck size={14} />
-                Free & open source
-              </span>
-              <span className="footnote-dot">·</span>
-              <span>Mac, Windows & Linux</span>
-            </div>
-          </div>
-          <div className="hero-art">
-            <EyeGarden />
-            <div className="hero-art-label">
-              <span>MADE FOR LIFE BEYOND THE SCREEN</span>
-              <span>
-                20 · 20 · 20 <Sparkles size={13} />
-              </span>
-            </div>
-          </div>
-        </section>
-        <div className="belief-strip">
-          <div className="section-shell">
-            <span>A tiny app for a very human habit.</span>
-            <span>
-              <Leaf size={16} /> A little less screen time
-            </span>
-            <span>
-              <ShieldCheck size={16} /> No accounts. No tracking.
-            </span>
-            <span>
-              <Clock3 size={16} /> Just twenty seconds
-            </span>
-          </div>
-        </div>
-        <section
-          className="ritual-section section-shell"
-          id="how-it-works"
-          aria-labelledby="ritual-title"
-        >
-          <div className="section-heading">
-            <span className="eyebrow">THE LITTLE RITUAL</span>
-            <h2 id="ritual-title">
-              Small pause.
-              <br />
-              <span className="serif">Lovely difference.</span>
+              Just a little look away.
             </h2>
-            <p>
-              You remember the big things.
-              <br />
-              We’ll remember the little breaks.
-            </p>
+            <Eye />
           </div>
-          <div className="ritual-grid">
+          <div className="rule-grid">
             {[
-              {
-                unit: "minutes",
-                title: "Do your thing.",
-                copy: "Design, write, build, get wonderfully lost in it. Kedip keeps time quietly in your tray.",
-                style: "ritual-sage",
-                icon: <Monitor size={21} />,
-              },
-              {
-                unit: "feet away",
-                title: "Change the view.",
-                copy: "A friendly nudge to find something a little further away. A tree. A cloud. Anything but a tab.",
-                style: "ritual-peach",
-                icon: <Leaf size={21} />,
-              },
-              {
-                unit: "seconds",
-                title: "Come back fresh.",
-                copy: "Let your eyes rest. Drop your shoulders. Then get back to the good stuff, on your terms.",
-                style: "ritual-lilac",
-                icon: <Sparkles size={21} />,
-              },
-            ].map((item, index) => (
-              <article key={item.unit} className={`ritual-card ${item.style}`}>
-                <div className="ritual-top">
+              [
+                "20",
+                "MINUTES",
+                "Make something great.",
+                "Get into your work. Kedip keeps an eye on the time, quietly in your menu bar.",
+              ],
+              [
+                "20",
+                "FEET AWAY",
+                "Change your focus.",
+                "A tree. A window. The other end of the room. Find something a little further away.",
+              ],
+              [
+                "20",
+                "SECONDS",
+                "Then, back to it.",
+                "A short reset for your eyes. No streaks, scores, or a new thing to keep up with.",
+              ],
+            ].map(([number, unit, title, copy], index) => (
+              <div className="rule-item" key={unit}>
+                <div className="rule-number">
+                  {number}
                   <span>0{index + 1}</span>
-                  {item.icon}
                 </div>
-                <div className="ritual-number">
-                  20<span>{item.unit}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-              </article>
+                <span className="mono">{unit}</span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
             ))}
           </div>
         </section>
-        <section
-          className="peek-section section-shell"
-          id="peek"
-          aria-labelledby="peek-title"
-        >
-          <div className="section-heading heading-row">
-            <div>
-              <span className="eyebrow">LESS FUSS. MORE FEEL-GOOD.</span>
-              <h2 id="peek-title">
-                A quiet little helper.
-                <br />
-                <span className="serif">Not another distraction.</span>
-              </h2>
-            </div>
-            <span className="hand-note">go on, try it out ↙</span>
-          </div>
-          <ProductDemo />
-        </section>
-        <section className="manifesto section-shell">
-          <span className="manifesto-flower" aria-hidden="true">
-            ✳
-          </span>
-          <span className="eyebrow">BUILT SMALL, ON PURPOSE</span>
-          <h2>
-            No streaks to keep.
-            <br />
-            No scores to chase.
-            <br />
-            <span className="serif">Just you, feeling better.</span>
-          </h2>
-          <p>
-            No sign-up. No cloud. No guilt trip.
-            <br />
-            Just a free, open-source reminder that the world
-            <br className="desktop-only" /> is a little bigger than your screen.
-          </p>
-          <a href={GITHUB} className="text-link">
-            <GithubIcon className="github-icon" /> Open code. Open invitation.{" "}
-            <ArrowUpRight size={15} />
-          </a>
-        </section>
         <Download />
-        <section
-          className="faq-section section-shell"
-          id="faq"
-          aria-labelledby="faq-title"
-        >
+        <section className="faq-section" id="faq">
           <div>
-            <span className="eyebrow">WONDERING SOMETHING?</span>
-            <h2 id="faq-title">
+            <span className="mono">A FEW THINGS, BEFORE YOU GO.</span>
+            <h2>
               Good
               <br />
-              <span className="serif">questions.</span>
+              questions.
             </h2>
-            <p>
-              Still curious?{" "}
-              <a href={`${GITHUB}/issues`}>
-                Say hello <ArrowUpRight size={13} />
-              </a>
-            </p>
+            <a href={`${GITHUB}/issues`}>
+              Ask us something <ArrowUpRight size={14} />
+            </a>
           </div>
           <div className="faq-list">
-            {questions.map(([question, answer]) => (
+            {QUESTIONS.map(([question, answer]) => (
               <details key={question}>
                 <summary>
                   {question}
-                  <ChevronDown size={18} />
+                  <ChevronDown size={17} />
                 </summary>
                 <p>{answer}</p>
               </details>
@@ -722,23 +663,18 @@ export default function App() {
           </div>
         </section>
       </main>
-      <footer className="site-footer section-shell">
-        <div className="footer-top">
-          <a href="#" aria-label="Back to top">
-            <Wordmark />
-          </a>
-          <span>A little reminder to look up.</span>
-          <a href={GITHUB}>
-            <GithubIcon className="github-icon" /> GitHub{" "}
-            <ArrowUpRight size={14} />
-          </a>
-        </div>
-        <div className="footer-bottom">
-          <span>Made with care. For your eyes.</span>
-          <span>“Kedip” means “blink” in Indonesian.</span>
-          <a href={`${GITHUB}/blob/main/LICENSE`}>Open source, always.</a>
-        </div>
+      <footer className="site-footer">
+        <Logo />
+        <span className="mono">KEDIP MEANS “BLINK” IN INDONESIAN.</span>
+        <a href={GITHUB}>
+          <GithubIcon className="github-icon" /> Built in the open{" "}
+          <ArrowUpRight size={13} />
+        </a>
+        <span>Now, go look at something else. ↗</span>
       </footer>
+      {breakOpen && (
+        <BreakExperience open={breakOpen} onClose={() => setBreakOpen(false)} />
+      )}
     </div>
   )
 }
