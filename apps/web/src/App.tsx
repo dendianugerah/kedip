@@ -68,19 +68,23 @@ function BreakExperience({
     )
     return () => clearInterval(id)
   }, [open, paused, seconds])
+  const close = () => {
+    dialog.current?.close()
+    onClose()
+  }
   return (
     <dialog
       ref={dialog}
       className="break-experience"
       aria-labelledby="break-title"
-      onCancel={onClose}
+      onCancel={(event) => { event.preventDefault(); close() }}
       onClose={onClose}
     >
       <div className="break-landscape" />
       <header>
         <Logo />
         <span>YOUR 20-SECOND CHANGE OF PERSPECTIVE</span>
-        <button autoFocus onClick={onClose} aria-label="Close break preview">
+        <button autoFocus onClick={close} aria-label="Close break preview">
           <X size={22} />
         </button>
       </header>
@@ -125,7 +129,7 @@ function BreakExperience({
               {paused ? "Resume" : "Pause"}
             </button>
           ) : (
-            <button onClick={onClose}>
+            <button onClick={close}>
               Back to Kedip <ArrowRight size={14} />
             </button>
           )}
