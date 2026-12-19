@@ -2,7 +2,7 @@ import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { AnimatePresence } from "motion/react";
 import { Bell, Leaf, Sparkles } from "lucide-react";
-import { Brand, EyeFriend } from "@/components/Brand";
+import { Brand } from "@/components/Brand";
 import { Kbd } from "@/components/ui/kbd";
 import { OnboardingStepContainer } from "./OnboardingStepContainer";
 const WORK_OPTIONS = [5, 10, 20, 25, 50];
@@ -31,7 +31,7 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
   return (
     <div className="app-shell onboarding-shell">
       <div className="app-titlebar" data-tauri-drag-region>
-        <span data-tauri-drag-region>KEDIP / MAKE ROOM TO LOOK UP</span>
+        <span data-tauri-drag-region>Kedip</span>
       </div>
       <header className="onboarding-header">
         <Brand />
@@ -46,19 +46,19 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
         {step === 1 && (
           <OnboardingStepContainer
             key="welcome"
-            primaryLabel="Make room for a break"
+            primaryLabel="Let’s get started"
             onPrimary={() => setStep(2)}
           >
             <div className="welcome-grid">
               <div>
-                <span className="app-eyebrow">THERE’S A WORLD BEYOND YOUR TABS.</span>
+                <span className="app-eyebrow">Welcome to Kedip</span>
                 <h1>
-                  Less screen.
-                  <br />
-                  More life.
+                  A little less screen.
+                  <br />A little more life.
                 </h1>
                 <p className="app-description">
-                  A small reminder to look up. Because your eyes deserve a change of scenery.
+                  Gentle reminders to look away, rest your eyes, and return with a fresh
+                  perspective.
                 </p>
                 <div className="welcome-rule">
                   {[
@@ -74,14 +74,11 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
                 </div>
               </div>
               <div className="welcome-garden">
-                <span className="welcome-sun" />
-                <EyeFriend />
                 <span className="welcome-caption">
-                  a change of
+                  A change of
                   <br />
-                  perspective. ↗
+                  perspective.
                 </span>
-                <span className="welcome-flower">✳</span>
               </div>
             </div>
           </OnboardingStepContainer>
@@ -98,7 +95,7 @@ export function OnboardingWindow({ onComplete }: { onComplete: () => void }) {
               </>
             }
           >
-            <span className="app-eyebrow">01 / CHOOSE YOUR SCHEDULE</span>
+            <span className="app-eyebrow">Make yourself at home</span>
             <h2>Set your own pace.</h2>
             <p className="app-description">
               Start with 20–20–20, or make it your own. Change it any time.

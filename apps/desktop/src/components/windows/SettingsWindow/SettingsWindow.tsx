@@ -12,7 +12,7 @@ import {
   Leaf,
   ShieldCheck,
 } from "lucide-react";
-import { Brand, EyeFriend } from "@/components/Brand";
+import { Brand } from "@/components/Brand";
 import { PRESETS } from "@/constants/presets";
 import { useTimerState } from "@/lib/useTimerState";
 import { StatusCard } from "./StatusCard";
@@ -60,7 +60,7 @@ export function SettingsWindow() {
   return (
     <div className="app-shell">
       <div className="app-titlebar" data-tauri-drag-region>
-        <span data-tauri-drag-region>KEDIP / A CHANGE OF PERSPECTIVE</span>
+        <span data-tauri-drag-region>Kedip</span>
       </div>
       <div className="settings-layout">
         <aside className="app-sidebar">
@@ -79,13 +79,12 @@ export function SettingsWindow() {
             ))}
           </nav>
           <div className="sidebar-note">
-            <EyeFriend />
             <p>
-              Look
+              A little time
               <br />
-              up<span>↗</span>
+              for your eyes.
             </p>
-            <span>20 MIN / 20 FT / 20 SEC</span>
+            <span>20 min focus · 20 sec rest</span>
           </div>
           <button
             className="about-nav"

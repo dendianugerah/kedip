@@ -81,14 +81,14 @@ export function BreakWindow() {
       <div className="break-scene" aria-hidden="true" />
       <div className="break-topline">
         <EyeMark />
-        <span>20 MINUTES IN. 20 SECONDS OUT.</span>
+        <span>A little time for your eyes.</span>
       </div>
       <div className="break-content flex flex-col items-center text-center px-6">
-        <span className="break-eyebrow">A CHANGE OF PERSPECTIVE</span>
+        <span className="break-eyebrow">A moment, just for you.</span>
         <h1 className="break-heading">
-          Look up.
+          Let your eyes
           <br />
-          Breathe out.
+          wander.
         </h1>
         <p className="break-description">
           Find something 20 feet (6 meters) away.

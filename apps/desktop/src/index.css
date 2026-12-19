@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/instrument-serif/400.css";
 @theme {
-  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-background: #f1f2ed;
   --color-foreground: #20221f;
   --color-primary: #20221f;
@@ -10,16 +11,16 @@
   --color-muted: #e6e8df;
   --color-muted-foreground: #707668;
   --color-border: #d5d8ce;
-  --color-ring: #fc6241;
+  --color-ring: #738269;
   --color-input: #d9ddd0;
   --color-destructive: #b83523;
 }
 :root {
-  --app-paper: #f1f2ed;
-  --app-ink: #20221f;
+  --app-paper: #fafaf7;
+  --app-ink: #292e2a;
   --app-muted: #747a6d;
-  --app-line: #d5d8ce;
-  --app-orange: #ff613e;
+  --app-line: #e0e4d9;
+  --app-accent: #738269;
 }
 *,
 *:before,
@@ -81,7 +82,7 @@ p {
   border-radius: 4px;
 }
 ::selection {
-  background: #ffc9bb;
+  background: #d8e1d0;
   color: var(--app-ink);
 }
 .app-shell {
@@ -100,12 +101,12 @@ p {
   justify-content: center;
   align-items: center;
   border-bottom: 1px solid var(--app-line);
-  background: #e8eae3;
+  background: #f2f4ed;
 }
 .app-titlebar > span {
   pointer-events: none;
-  font: 7px/1.3 monospace;
-  letter-spacing: 0.6px;
+  font: 9px/1.3 var(--font-sans);
+  letter-spacing: 0;
   opacity: 0.65;
 }
 .app-brand {
@@ -113,8 +114,8 @@ p {
   align-items: center;
   gap: 5px;
   font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -1.9px;
+  font-weight: 650;
+  letter-spacing: -1.1px;
   line-height: 1;
 }
 .app-brand > svg {
@@ -146,19 +147,19 @@ p {
 .about-nav {
   border: 0;
   background: transparent;
-  font-size: 10px;
+  font-size: 11px;
   padding: 11px 10px;
   display: flex;
   align-items: center;
   gap: 9px;
   text-align: left;
-  border-radius: 3px;
+  border-radius: 6px;
   color: #737a69;
 }
 .app-sidebar nav > button[aria-current="page"],
 .about-nav[aria-current="page"] {
-  background: var(--app-ink);
-  color: var(--app-paper);
+  background: #e9ede2;
+  color: #354b2d;
 }
 .app-sidebar nav > button:hover:not([aria-current]),
 .about-nav:hover:not([aria-current]) {
@@ -173,7 +174,7 @@ p {
   margin-left: auto;
   width: 4px;
   height: 4px;
-  background: var(--app-orange);
+  background: var(--app-accent);
   border-radius: 50%;
 }
 .sidebar-note {
@@ -185,19 +186,22 @@ p {
   display: none;
 }
 .sidebar-note > p {
-  font-size: 44px;
-  font-weight: 650;
-  line-height: 0.86;
-  letter-spacing: -3px;
+  font:
+    400 25px/1.05 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.4px;
+  color: #8b9481;
 }
 .sidebar-note > p > span {
   font-size: 38px;
   margin-left: 3px;
-  color: var(--app-orange);
+  color: var(--app-accent);
 }
 .sidebar-note > span {
-  font: 5.6px/1 monospace;
-  letter-spacing: 0.1px;
+  font: 7px/1.4 var(--font-sans);
+  color: #9aa28f;
+  letter-spacing: 0;
   display: block;
   margin-top: 18px;
 }
@@ -224,8 +228,8 @@ p {
 }
 .app-eyebrow {
   display: block;
-  font: 6.8px/1.4 monospace;
-  letter-spacing: 0.7px;
+  font: 9px/1.4 var(--font-sans);
+  letter-spacing: 0;
   color: #818776;
 }
 .page-heading {
@@ -233,14 +237,15 @@ p {
 }
 .page-heading h1,
 .about-page h1 {
-  font-size: 29px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 39px;
   line-height: 1.1;
-  letter-spacing: -1.3px;
-  font-weight: 650;
+  letter-spacing: -0.8px;
+  font-weight: 400;
   margin: 9px 0;
 }
 .app-description {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
   color: #747b69;
 }
@@ -249,9 +254,9 @@ p {
   border: 0;
   background: var(--app-ink);
   color: var(--app-paper);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
-  border-radius: 3px;
+  border-radius: 6px;
   padding: 0 13px;
   display: inline-flex;
   align-items: center;
@@ -286,7 +291,7 @@ p {
   line-height: 1.6;
 }
 .app-footnote {
-  font: 7px/1.6 monospace;
+  font: 9px/1.6 var(--font-sans);
   color: #8b9180;
 }
 .app-muted {
@@ -295,13 +300,13 @@ p {
 }
 .timer-card {
   border: 1px solid var(--app-line);
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
   background: #f8f9f4;
 }
 .timer-scene {
   position: relative;
-  height: 76px;
+  height: 68px;
   background:
     linear-gradient(#10241920, #10241950),
     url("/landscape.jpg") center 51% / cover;
@@ -316,9 +321,9 @@ p {
   height: 14px;
 }
 .timer-scene > span {
-  font: 6px/1.3 monospace;
+  font: 9px/1.3 var(--font-sans);
   margin-bottom: 2px;
-  letter-spacing: 0.6px;
+  letter-spacing: 0;
   text-shadow: 0 1px 2px #102419;
 }
 .timer-scene > svg:last-child {
@@ -331,21 +336,21 @@ p {
   display: flex;
   align-items: center;
   gap: 6px;
-  font: 7px/1.4 monospace;
-  letter-spacing: 0.7px;
+  font: 9px/1.4 var(--font-sans);
+  letter-spacing: 0;
 }
 .timer-phase > span {
   width: 4px;
   height: 4px;
-  background: var(--app-orange);
+  background: var(--app-accent);
   border-radius: 50%;
 }
 .timer-count {
   font-size: 65px;
-  letter-spacing: -5px;
+  letter-spacing: -3px;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  font-weight: 450;
   margin: 8px 0 3px;
 }
 .timer-readout > p {
@@ -360,13 +365,13 @@ p {
 .timer-progress > span {
   display: block;
   height: 100%;
-  background: var(--app-orange);
+  background: var(--app-accent);
   transition: width 0.3s linear;
 }
 .timer-schedule {
   display: flex;
   justify-content: space-between;
-  font: 7px/1.4 monospace;
+  font: 9px/1.4 var(--font-sans);
   margin-top: 8px;
   color: #68715b;
 }
@@ -434,7 +439,7 @@ p {
   border-left: 0;
 }
 .preset-card[aria-pressed="true"] {
-  background: var(--app-orange);
+  background: #e9ede2;
 }
 .preset-card > svg:first-child {
   width: 13px;
@@ -447,7 +452,7 @@ p {
   letter-spacing: -0.2px;
 }
 .preset-card > small {
-  font: 6px monospace;
+  font: 8px var(--font-sans);
   opacity: 0.6;
 }
 .preset-check {
@@ -515,7 +520,7 @@ p {
 .range-labels {
   display: flex;
   justify-content: space-between;
-  font: 6px monospace;
+  font: 8px var(--font-sans);
   color: #919982;
   margin-top: 12px;
 }
@@ -629,10 +634,10 @@ p {
   background: #d5dbcb;
 }
 .onboarding-steps > span.done {
-  background: var(--app-orange);
+  background: var(--app-accent);
 }
 .onboarding-steps > small {
-  font: 7px monospace;
+  font: 9px var(--font-sans);
   margin-left: 8px;
   color: #848f73;
 }
@@ -655,10 +660,11 @@ p {
   align-items: center;
 }
 .welcome-grid h1 {
-  font-size: 44px;
-  line-height: 0.98;
-  font-weight: 650;
-  letter-spacing: -2.7px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 46px;
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -1px;
   margin: 15px 0 20px;
 }
 .welcome-grid .app-description {
@@ -666,7 +672,7 @@ p {
   font-size: 11px;
 }
 .welcome-grid .app-eyebrow {
-  font-size: 6px;
+  font-size: 9px;
 }
 .welcome-rule {
   display: flex;
@@ -679,47 +685,39 @@ p {
   gap: 5px;
 }
 .welcome-rule strong {
-  font-size: 35px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 38px;
   line-height: 1;
-  font-weight: 550;
-  letter-spacing: -2px;
+  font-weight: 400;
+  letter-spacing: -1px;
 }
 .welcome-rule small {
-  font: 6px monospace;
+  font: 8px var(--font-sans);
   color: #818c6f;
 }
 .welcome-garden {
-  background-color: var(--app-orange);
-  background-image:
-    linear-gradient(#912d1420 1px, transparent 1px),
-    linear-gradient(90deg, #912d1420 1px, transparent 1px);
-  background-size: 32px 32px;
+  background:
+    linear-gradient(#24332605, #24332650),
+    url("/landscape.jpg") 56% center / cover;
   height: 100%;
   min-height: 260px;
   max-height: 300px;
-  border-radius: 3px;
+  border-radius: 9px;
   position: relative;
   display: flex;
   align-items: center;
   overflow: hidden;
 }
-.welcome-garden > svg {
-  width: 120%;
-  min-width: 120%;
-  transform: rotate(-14deg) translate(-8%, 0);
-  filter: drop-shadow(0 9px 5px #612b2a40);
-}
-.welcome-sun,
-.welcome-flower {
-  display: none;
-}
 .welcome-caption {
   position: absolute;
   bottom: 18px;
   left: 18px;
-  font: 7px/1.4 monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font:
+    400 27px/1 "Instrument Serif",
+    Georgia,
+    serif;
+  color: white;
+  letter-spacing: -0.4px;
 }
 .onboarding-footer {
   min-height: 70px;
@@ -732,16 +730,17 @@ p {
   padding: 15px 30px;
 }
 .onboarding-info {
-  font: 7px monospace;
+  font: 9px var(--font-sans);
   color: #8b947c;
   margin-left: auto;
   margin-right: 10px;
 }
 .onboarding-body > h2 {
-  font-size: 32px;
-  letter-spacing: -1.5px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 40px;
+  letter-spacing: -0.8px;
   line-height: 1.1;
-  font-weight: 600;
+  font-weight: 400;
   margin: 10px 0;
 }
 .onboarding-options {
@@ -846,9 +845,9 @@ p {
   box-sizing: border-box;
   padding: 13px 15px 12px;
   border-radius: 7px;
-  border: 1px solid #525b42;
-  background: #20261e;
-  color: #f1f2ed;
+  border: 1px solid #d7ddcf;
+  background: #fafaf7;
+  color: #292e2a;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -863,28 +862,28 @@ p {
   height: 12px;
 }
 .notification-banner header > span {
-  font: 6px monospace;
-  letter-spacing: 0.6px;
-  color: #b3bda4;
+  font: 8px var(--font-sans);
+  color: #7e8973;
 }
 .notification-banner time {
-  font: 10px monospace;
+  font: 10px var(--font-sans);
   margin-left: auto;
 }
 .notification-banner time.urgent {
-  color: #ff977d;
+  color: #997150;
 }
 .notification-banner h1 {
-  font-size: 22px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 27px;
   line-height: 1;
-  letter-spacing: -0.8px;
-  font-weight: 550;
-  margin-top: 10px;
+  letter-spacing: -0.4px;
+  font-weight: 400;
+  margin-top: 8px;
 }
 .notification-banner p {
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.4;
-  color: #b0bca1;
+  color: #7d8871;
   margin-top: 6px;
 }
 .notification-actions {
@@ -894,8 +893,8 @@ p {
 }
 .notification-actions > button {
   min-height: 25px;
-  border: 1px solid #5a654d;
-  border-radius: 2px;
+  border: 1px solid #d7ddcf;
+  border-radius: 4px;
   background: transparent;
   display: flex;
   align-items: center;
@@ -905,9 +904,9 @@ p {
   font-size: 8px;
 }
 .notification-actions > button:first-child {
-  background: var(--app-orange);
-  color: #20221f;
-  border-color: var(--app-orange);
+  background: #29362a;
+  color: #fff;
+  border-color: #29362a;
   margin-right: auto;
 }
 .break-surface {
@@ -937,19 +936,18 @@ p {
   width: 50px;
 }
 .break-topline > span {
-  font: 8px monospace;
-  letter-spacing: 0.6px;
+  font: 10px var(--font-sans);
 }
 .break-eyebrow {
-  font: 8px monospace;
-  letter-spacing: 1.5px;
+  font: 11px var(--font-sans);
   color: #b3c0a6;
 }
 .break-heading {
-  font-size: clamp(60px, 8.5vw, 135px);
-  line-height: 0.96;
-  font-weight: 450;
-  letter-spacing: -0.065em;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(60px, 7vw, 105px);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.025em;
   margin: 25px 0;
 }
 .break-description {
@@ -965,7 +963,7 @@ p {
 }
 .break-action {
   border: 1px solid #dce9d633;
-  border-radius: 3px;
+  border-radius: 20px;
   color: #e6ecdf;
   background: transparent;
   font-size: 10px;
@@ -1005,7 +1003,7 @@ p {
     padding: 22px 22px 18px;
   }
   .page-heading h1 {
-    font-size: 26px;
+    font-size: 34px;
   }
   .app-description {
     font-size: 9px;
@@ -1054,7 +1052,7 @@ p {
     padding: 15px 25px;
   }
   .onboarding-info {
-    font-size: 6px;
+    font-size: 8px;
     margin-right: 0;
   }
   .onboarding-shortcuts {
@@ -1071,7 +1069,7 @@ p {
     padding-bottom: 12px;
   }
   .sidebar-note > p {
-    font-size: 35px;
+    font-size: 23px;
   }
   .onboarding-body {
     padding-top: 20px;

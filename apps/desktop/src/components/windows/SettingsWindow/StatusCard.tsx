@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Pause, Play, RotateCcw, Leaf } from "lucide-react";
+import { ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
 import { EyeMark } from "@/components/Brand";
 import { formatTime } from "@/lib/format";
 import type { TimerState } from "@/types/timer";
@@ -37,10 +37,7 @@ export function StatusCard({ timerState, onTogglePause, onBreakNow, onReset }: P
   return (
     <div>
       <div className="page-heading">
-        <span className="app-eyebrow">A LITTLE SPACE IN YOUR DAY</span>
-        <h1>
-          {onBreak ? "A change of perspective." : paused ? "On your own time." : "Do your thing."}
-        </h1>
+        <h1>{onBreak ? "A moment away." : paused ? "Take your time." : "A moment of focus."}</h1>
         <p className="app-description">
           {onBreak
             ? "Find something further away. We’ll keep the time."
@@ -55,13 +52,13 @@ export function StatusCard({ timerState, onTogglePause, onBreakNow, onReset }: P
       >
         <div className="timer-scene">
           <EyeMark />
-          <span>THERE’S MORE OUT THERE.</span>
+          <span>A little space to refocus.</span>
           <ArrowUpRight size={20} />
         </div>
         <div className="timer-readout">
           <span className="timer-phase" role="status">
             <span />
-            {onBreak ? "BREAK IN PROGRESS" : paused ? "REMINDERS PAUSED" : "FOCUS MODE"}
+            {onBreak ? "Taking a break" : paused ? "Reminders paused" : "You’re in focus"}
           </span>
           <div className="timer-count">{formatTime(timerState.time_remaining_ms)}</div>
           <p>
@@ -130,9 +127,6 @@ export function StatusCard({ timerState, onTogglePause, onBreakNow, onReset }: P
           That didn’t go through. Please try again.
         </p>
       )}
-      <p className="day-note">
-        <Leaf size={13} /> Your screen can wait. Your eyes shouldn’t have to.
-      </p>
     </div>
   );
 }
