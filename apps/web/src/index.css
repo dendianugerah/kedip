@@ -339,12 +339,13 @@ p {
 }
 .product-controls {
   text-align: center;
-  padding-top: 24px;
+  padding-top: 0;
 }
 .product-tabs {
   display: flex;
   justify-content: center;
   gap: 7px;
+  margin-bottom: 18px;
 }
 .product-tabs button {
   padding: 10px 17px;

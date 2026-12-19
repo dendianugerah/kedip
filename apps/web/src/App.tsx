@@ -155,6 +155,40 @@ function DesktopPreview({ startBreak }: { startBreak: () => void }) {
       id="experience"
       aria-label="An interactive look at Kedip"
     >
+      <div
+        className="product-tabs"
+        role="tablist"
+        aria-label="Explore the Kedip app"
+      >
+        {VIEWS.map((tab, index) => (
+          <button
+            key={tab.id}
+            ref={(element) => {
+              tabs.current[index] = element
+            }}
+            id={`tab-${tab.id}`}
+            role="tab"
+            aria-controls={`panel-${tab.id}`}
+            aria-selected={view === tab.id}
+            tabIndex={view === tab.id ? 0 : -1}
+            onClick={() => choose(index)}
+            onKeyDown={(event) => {
+              let next = index
+              if (["ArrowRight", "ArrowDown"].includes(event.key))
+                next = (index + 1) % 3
+              else if (["ArrowLeft", "ArrowUp"].includes(event.key))
+                next = (index + 2) % 3
+              else if (event.key === "Home") next = 0
+              else if (event.key === "End") next = 2
+              else return
+              event.preventDefault()
+              choose(next, true)
+            }}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
       <div className="desktop-stage">
         <div className="desktop-menubar">
           <span>Finder &nbsp; File &nbsp; Edit &nbsp; View</span>
@@ -254,40 +288,6 @@ function DesktopPreview({ startBreak }: { startBreak: () => void }) {
         </span>
       </div>
       <div className="product-controls">
-        <div
-          className="product-tabs"
-          role="tablist"
-          aria-label="Explore the Kedip app"
-        >
-          {VIEWS.map((tab, index) => (
-            <button
-              key={tab.id}
-              ref={(element) => {
-                tabs.current[index] = element
-              }}
-              id={`tab-${tab.id}`}
-              role="tab"
-              aria-controls={`panel-${tab.id}`}
-              aria-selected={view === tab.id}
-              tabIndex={view === tab.id ? 0 : -1}
-              onClick={() => choose(index)}
-              onKeyDown={(event) => {
-                let next = index
-                if (["ArrowRight", "ArrowDown"].includes(event.key))
-                  next = (index + 1) % 3
-                else if (["ArrowLeft", "ArrowUp"].includes(event.key))
-                  next = (index + 2) % 3
-                else if (event.key === "Home") next = 0
-                else if (event.key === "End") next = 2
-                else return
-                event.preventDefault()
-                choose(next, true)
-              }}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
         <p className="product-explainer">
           {view === "focus"
             ? "Quietly in your menu bar. Out of your way until it’s time for a break."
